@@ -1,0 +1,2854 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VitalFlow · CORINA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F4F1EA',
+            paperDark: '#E7E2D5',
+            ink: '#141413',
+            cobalt: '#1B439C',
+            vermilion: '#D63A2F',
+            ochre: '#E69F24'
+          },
+          fontFamily: {
+            display: ['Anton', 'Impact', 'sans-serif'],
+            sans: ['Space Grotesk', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F4F1EA;
+      color: #141413;
+      font-family: 'Space Grotesk', sans-serif;
+      background-image:
+        radial-gradient(rgba(20, 20, 19, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(27, 67, 156, 0.03) 1px, transparent 0);
+      background-size: 22px 22px;
+      background-position: 0 0, 11px 11px;
+    }
+
+    .cutout-title {
+      font-family: 'Anton', Impact, sans-serif;
+      letter-spacing: 0.03em;
+      line-height: 0.98;
+      text-transform: uppercase;
+    }
+
+    .cutout-badge {
+      font-family: 'Anton', Impact, sans-serif;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background-color: #141413;
+      color: #F4F1EA;
+      padding: 0.25rem 0.65rem;
+      display: inline-block;
+      transform: rotate(-1.5deg);
+      box-shadow: 3px 3px 0px #D63A2F;
+    }
+
+    .poster-card {
+      background-color: #FFFFFF;
+      border: 2.5px solid #141413;
+      border-radius: 16px;
+      box-shadow: 5px 5px 0px #141413;
+    }
+
+    .poster-btn {
+      border: 2px solid #141413;
+      box-shadow: 3px 3px 0px #141413;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+    }
+
+    .poster-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #141413;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.95) translateY(6px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .pop-in {
+      animation: popIn 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 selection:bg-vermilion selection:text-white">
+
+  <!-- Contenidor principal Mobile-First -->
+  <div class="max-w-lg mx-auto px-3.5 sm:px-5 pt-4 space-y-4">
+
+    <!-- Capçalera Editorial Papercut -->
+    <header class="poster-card p-4 relative overflow-hidden">
+      <div class="w-24 h-24 rounded-full bg-vermilion/90 absolute -right-5 -top-6 pointer-events-none"></div>
+
+      <div class="flex items-center justify-between gap-3 relative z-10">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 mb-1.5 flex-wrap">
+            <span class="cutout-badge text-xs">CORINA</span>
+            <span id="cloud-sync-pill" onclick="syncFromCloudNow()" title="Prem per a forçar sincronització amb el núvol" class="cursor-pointer text-[10px] font-bold px-2 py-0.5 rounded-md bg-paper border border-ink text-neutral-700 hover:bg-ochre/20 transition">
+              ☁️ Connectant...
+            </span>
+          </div>
+          <h1 class="cutout-title text-3xl sm:text-4xl text-ink tracking-wide">
+            VITAL<span class="text-cobalt">FLOW</span>
+          </h1>
+          <p id="header-date-subtitle" class="text-xs font-bold text-neutral-700 mt-0.5">Hui</p>
+        </div>
+
+        <!-- Il·lustració SVG estil tinta blau cobalt i vermell bermelló -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div class="text-right">
+            <span id="header-level-pill" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-cobalt text-white border-2 border-ink">
+              NV. 1
+            </span>
+            <p id="header-xp-label" class="text-xs font-bold text-ink mt-1">0 XP</p>
+          </div>
+          <svg class="w-14 h-14 shrink-0" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <circle cx="48" cy="30" r="18" fill="#D63A2F"/>
+            <path d="M26 68 L31 44 L43 44 L47 68" stroke="#1B439C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M28 44 L23 26 L44 26 L42 44 Z" fill="#1B439C" stroke="#141413" stroke-width="2"/>
+            <path d="M26 28 L16 37 L24 41" stroke="#141413" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M43 28 L55 20" stroke="#141413" stroke-width="3" stroke-linecap="round"/>
+            <rect x="52" y="13" width="7" height="11" rx="2" fill="#F4F1EA" stroke="#141413" stroke-width="2"/>
+            <circle cx="34" cy="17" r="6" fill="#F4F1EA" stroke="#141413" stroke-width="2"/>
+            <path d="M28 14 L42 13" stroke="#1B439C" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- Bàner dinàmic d'alertes dins de l'app -->
+    <div id="in-app-banner" class="hidden poster-card bg-ink text-paper p-3.5 pop-in">
+      <div class="flex items-start gap-3">
+        <span id="banner-icon" class="text-2xl shrink-0">💧</span>
+        <div class="flex-1 min-w-0">
+          <h3 id="banner-title" class="cutout-title text-base text-ochre tracking-wide">RECORDATORI</h3>
+          <p id="banner-body" class="text-xs text-paper/90 mt-0.5 leading-relaxed"></p>
+          <div id="banner-actions" class="mt-2 flex flex-wrap gap-2"></div>
+        </div>
+        <button type="button" onclick="dismissBanner()" class="text-paper/70 hover:text-white font-bold text-sm px-1.5">✕</button>
+      </div>
+    </div>
+
+    <!-- Navegació per pestanyes -->
+    <nav class="grid grid-cols-3 gap-2">
+      <button type="button" id="tab-btn-today" onclick="switchTab('today')" class="poster-btn py-2.5 px-2 rounded-xl bg-ink text-paper font-bold text-xs sm:text-sm text-center">
+        📅 CALENDARI
+      </button>
+      <button type="button" id="tab-btn-rewards" onclick="switchTab('rewards')" class="poster-btn py-2.5 px-2 rounded-xl bg-white text-ink font-bold text-xs sm:text-sm text-center">
+        🏆 OBJECTIUS
+      </button>
+      <button type="button" id="tab-btn-settings" onclick="switchTab('settings')" class="poster-btn py-2.5 px-2 rounded-xl bg-white text-ink font-bold text-xs sm:text-sm text-center">
+        ⚙️ CONFIGURACIÓ
+      </button>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- PESTANYA 1: Calendari     -->
+    <!-- ===================================================================== -->
+    <main id="view-today" class="space-y-4">
+
+      <!-- Calendari Superior Unificat per a Dies i Setmanes -->
+      <section class="poster-card p-3.5">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <button type="button" onclick="shiftWeek(-1)" class="poster-btn px-2.5 py-1 rounded-lg bg-paper hover:bg-white text-ink font-bold text-xs shrink-0" title="Setmana anterior">
+              ◀ Ant.
+            </button>
+            <span id="week-range-label" class="text-xs font-bold uppercase tracking-wider text-ink truncate">
+              📆 Setmana actual
+            </span>
+            <button type="button" id="next-week-btn" onclick="shiftWeek(1)" class="poster-btn px-2.5 py-1 rounded-lg bg-paper hover:bg-white text-ink font-bold text-xs shrink-0" title="Setmana següent">
+              Seg. ▶
+            </button>
+          </div>
+          <button type="button" id="back-to-today-btn" onclick="jumpToToday()" class="hidden text-xs font-bold px-2.5 py-1 rounded-lg bg-vermilion text-white border border-ink shrink-0">
+            ↩ Tornar a hui
+          </button>
+        </div>
+
+        <div id="week-day-selector" class="grid grid-cols-7 gap-1.5">
+          <!-- Es renderitza dinàmicament -->
+        </div>
+      </section>
+
+      <!-- TARGETA 1: HIDRATACIÓ DIÀRIA -->
+      <section class="poster-card p-4 relative overflow-hidden">
+        <div class="w-20 h-20 rounded-full bg-cobalt/10 absolute -left-6 -bottom-6 pointer-events-none"></div>
+
+        <div class="flex items-start justify-between gap-2 relative z-10">
+          <div>
+            <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded bg-cobalt text-white border border-ink uppercase">
+              💧 Hidratació
+            </span>
+            <h2 class="cutout-title text-2xl text-ink mt-1">META DIÀRIA D'AIGUA</h2>
+          </div>
+
+          <button type="button" onclick="openWaterGoalModal()" class="poster-btn px-2.5 py-1.5 rounded-xl bg-paper text-ink text-xs font-bold shrink-0">
+            Meta: <span id="water-goal-btn-val">2000</span> ml
+          </button>
+        </div>
+
+        <!-- Visualització de depòsit + xifres -->
+        <div class="mt-4 bg-paper rounded-xl p-3.5 border-2 border-ink relative z-10">
+          <div class="flex items-center gap-3.5">
+            <div class="w-14 h-28 rounded-xl bg-white border-2 border-ink overflow-hidden flex flex-col justify-end shrink-0 relative shadow-[2px_2px_0px_#141413]">
+              <div id="waterTankFill" class="w-full bg-cobalt transition-all duration-300" style="height: 0%;"></div>
+              <span id="water-percent-label" class="cutout-title text-sm text-ink bg-white/90 px-1.5 py-0.5 rounded border border-ink absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+                0%
+              </span>
+            </div>
+
+            <div class="flex-1 min-w-0 space-y-1.5">
+              <div class="flex flex-wrap items-baseline gap-x-1.5">
+                <span id="water-current-ml" class="cutout-title text-3xl sm:text-4xl text-cobalt">0 ml</span>
+                <span class="text-xs font-bold text-neutral-600">de <span id="water-goal-ml">2000</span> ml</span>
+              </div>
+
+              <p id="water-remaining-text" class="text-xs font-bold text-ink">
+                🎯 Et falten 2000 ml per al teu objectiu
+              </p>
+
+              <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                <span id="water-inactivity-pill" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-white border border-ink text-neutral-700">
+                  ⏱️ Sense preses hui
+                </span>
+                <button type="button" onclick="openWaterLogsManagerModal()" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-ochre/30 border border-ink text-ink hover:bg-ochre/50">
+                  Gestionar preses
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botons ràpids d'aigua -->
+        <div class="mt-3 grid grid-cols-5 gap-1.5 relative z-10">
+          <button type="button" onclick="addWater(150)" class="poster-btn py-2.5 px-1 rounded-xl bg-paper hover:bg-white text-ink font-bold text-xs">
+            +150ml
+          </button>
+          <button type="button" onclick="addWater(250)" class="poster-btn py-2.5 px-1 rounded-xl bg-cobalt text-white font-bold text-xs">
+            +250ml
+          </button>
+          <button type="button" onclick="addWater(500)" class="poster-btn py-2.5 px-1 rounded-xl bg-cobalt text-white font-bold text-xs">
+            +500ml
+          </button>
+          <button type="button" onclick="openCustomWaterModal()" class="poster-btn py-2.5 px-1 rounded-xl bg-ochre/35 hover:bg-ochre/50 text-ink font-bold text-xs">
+            + ALTRE
+          </button>
+          <button type="button" onclick="undoLastWater()" class="poster-btn py-2.5 px-1 rounded-xl bg-white hover:bg-paperDark text-vermilion font-bold text-xs" title="Desfer última presa">
+            ↩
+          </button>
+        </div>
+
+        <div id="water-logs-list" class="mt-3 space-y-1.5 relative z-10"></div>
+      </section>
+
+      <!-- TARGETA 2: ESPORT SETMANAL PER TEMPS (CÀRDIO + FORÇA) -->
+      <section class="poster-card p-4 relative overflow-hidden">
+        <div class="w-24 h-24 rounded-full bg-vermilion/10 absolute -right-8 -bottom-8 pointer-events-none"></div>
+
+        <div class="flex items-start justify-between gap-2 relative z-10">
+          <div>
+            <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded bg-vermilion text-white border border-ink uppercase">
+              🏃 Esport Setmanal
+            </span>
+            <h2 class="cutout-title text-2xl text-ink mt-1">CÀRDIO I FORÇA</h2>
+          </div>
+
+          <button type="button" onclick="switchTab('settings')" class="poster-btn px-2.5 py-1.5 rounded-xl bg-paper text-ink text-xs font-bold shrink-0">
+            Meta: <span id="sport-goal-btn-val">3h 00m</span>
+          </button>
+        </div>
+
+        <div class="mt-4 bg-paper rounded-xl p-3.5 border-2 border-ink space-y-3.5 relative z-10">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <p id="sport-weekly-header-line" class="text-xs sm:text-sm font-bold text-ink leading-snug">
+                0m de 3h 00m setmanals (setmana 7 DES.–13 DES.)
+              </p>
+              <span id="sport-percent-badge" class="cutout-title text-sm px-2.5 py-0.5 rounded bg-ink text-paper shrink-0">0%</span>
+            </div>
+
+            <div class="w-full h-4 bg-white rounded-md overflow-hidden border-2 border-ink">
+              <div id="sportTotalBar" class="h-full bg-vermilion transition-all duration-300" style="width: 0%;"></div>
+            </div>
+
+            <div class="mt-2 flex flex-wrap items-center justify-between gap-1 text-xs font-bold">
+              <span id="sport-remaining-text" class="text-vermilion">🎯 Et falten 3h 00m aquesta setmana</span>
+              <button type="button" onclick="openEditDaySportModal()" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-white border border-ink text-ink hover:bg-ochre/25 transition" title="Editar Càrdio i Força del dia seleccionat">
+                <span id="sport-selected-day-summary">Hui: 0m</span>
+                <span class="text-cobalt">✎</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="bg-white rounded-xl p-3 border-2 border-ink shadow-[2px_2px_0px_#1B439C]">
+              <div class="flex items-center justify-between text-xs mb-1.5 gap-1">
+                <span class="font-bold text-cobalt uppercase tracking-wide flex items-center gap-1">🔥 Càrdio</span>
+                <span class="font-bold text-ink shrink-0"><span id="cardio-current-label">0m</span> / <span id="cardio-goal-label">2h 00m</span></span>
+              </div>
+              <div class="w-full h-3 bg-paperDark rounded border-2 border-ink overflow-hidden">
+                <div id="cardioBar" class="h-full bg-cobalt transition-all duration-300" style="width: 0%;"></div>
+              </div>
+              <p id="cardio-remaining-label" class="text-[11px] text-neutral-700 mt-1.5 font-bold">Falten 2h 00m</p>
+            </div>
+
+            <div class="bg-white rounded-xl p-3 border-2 border-ink shadow-[2px_2px_0px_#D63A2F]">
+              <div class="flex items-center justify-between text-xs mb-1.5 gap-1">
+                <span class="font-bold text-vermilion uppercase tracking-wide flex items-center gap-1">🏋️ Força</span>
+                <span class="font-bold text-ink shrink-0"><span id="strength-current-label">0m</span> / <span id="strength-goal-label">1h 00m</span></span>
+              </div>
+              <div class="w-full h-3 bg-paperDark rounded border-2 border-ink overflow-hidden">
+                <div id="strengthBar" class="h-full bg-vermilion transition-all duration-300" style="width: 0%;"></div>
+              </div>
+              <p id="strength-remaining-label" class="text-[11px] text-neutral-700 mt-1.5 font-bold">Falta 1h 00m</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-3 space-y-2 relative z-10">
+          <div class="flex items-center justify-between gap-2">
+            <div class="grid grid-cols-2 gap-1.5 flex-1">
+              <button type="button" id="quick-cat-cardio" onclick="setQuickSportCategory('cardio')" class="py-2 px-3 rounded-xl border-2 border-ink font-bold text-xs bg-cobalt text-white transition">
+                🔥 CÀRDIO
+              </button>
+              <button type="button" id="quick-cat-strength" onclick="setQuickSportCategory('strength')" class="py-2 px-3 rounded-xl border-2 border-ink font-bold text-xs bg-paper text-ink transition">
+                🏋️ FORÇA
+              </button>
+            </div>
+            <button type="button" onclick="undoLastSport()" class="poster-btn py-2 px-3 rounded-xl bg-white hover:bg-paperDark text-vermilion font-bold text-xs shrink-0" title="Desfer últim registre">
+              ↩ Desfer
+            </button>
+          </div>
+
+          <div class="grid grid-cols-5 gap-1.5">
+            <button type="button" onclick="quickAddSportMinutes(15)" class="poster-btn py-2.5 px-1 rounded-xl bg-paper hover:bg-white text-ink font-bold text-xs">
+              +15M
+            </button>
+            <button type="button" onclick="quickAddSportMinutes(30)" class="poster-btn py-2.5 px-1 rounded-xl bg-vermilion text-white font-bold text-xs">
+              +30M
+            </button>
+            <button type="button" onclick="quickAddSportMinutes(45)" class="poster-btn py-2.5 px-1 rounded-xl bg-paper hover:bg-white text-ink font-bold text-xs">
+              +45M
+            </button>
+            <button type="button" onclick="quickAddSportMinutes(60)" class="poster-btn py-2.5 px-1 rounded-xl bg-cobalt text-white font-bold text-xs">
+              +1H
+            </button>
+            <button type="button" onclick="openLogSportModal()" class="poster-btn py-2.5 px-1 rounded-xl bg-ochre/35 hover:bg-ochre/50 text-ink font-bold text-xs">
+              + ALTRE
+            </button>
+          </div>
+        </div>
+
+        <div id="sport-sessions-list" class="mt-3 space-y-1.5 relative z-10"></div>
+      </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- PESTANYA 2: NIVELLS I ASSOLIMENTS (10 Nivells + 24 Assoliments)      -->
+    <!-- ===================================================================== -->
+    <main id="view-rewards" class="hidden space-y-4">
+
+      <section class="poster-card p-4 relative overflow-hidden">
+        <div class="w-28 h-28 rounded-full bg-ochre/20 -right-8 -top-8 absolute pointer-events-none"></div>
+
+        <div class="flex items-center gap-3.5 relative z-10">
+          <div id="ecosystem-avatar" class="w-16 h-16 rounded-2xl bg-paper border-2 border-ink shadow-[3px_3px_0px_#141413] flex items-center justify-center text-4xl shrink-0">
+            🌱
+          </div>
+          <div class="flex-1 min-w-0">
+            <span id="reward-level-badge" class="cutout-badge text-xs mb-1">NIVELL 1</span>
+            <h2 id="reward-level-title" class="cutout-title text-2xl text-ink truncate">LLAVOR DE PAPER</h2>
+            <p id="reward-level-desc" class="text-xs font-bold text-neutral-600 mt-0.5">El primer traç de l'hàbit.</p>
+          </div>
+        </div>
+
+        <div class="mt-4 bg-paper rounded-xl p-3 border-2 border-ink relative z-10">
+          <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+            <span id="xp-progress-label" class="text-ink">0 / 350 XP</span>
+            <span id="xp-remaining-label" class="text-cobalt">Falten 350 XP</span>
+          </div>
+          <div class="w-full h-3.5 bg-white rounded border-2 border-ink overflow-hidden">
+            <div id="xpProgressBar" class="h-full bg-cobalt transition-all duration-300" style="width: 0%;"></div>
+          </div>
+          <p class="text-[11px] font-bold text-neutral-600 mt-2">
+            💡 +20 XP per dia d'aigua complit · +80 XP per setmana d'esport · +20 XP extra per equilibri Càrdio + Força.
+          </p>
+        </div>
+      </section>
+
+      <section class="grid grid-cols-2 gap-3">
+        <div class="poster-card p-3.5">
+          <span class="text-[11px] font-bold uppercase text-cobalt">💧 Ratxa d'Aigua</span>
+          <div class="flex items-baseline gap-1.5 mt-1">
+            <span id="water-current-streak" class="cutout-title text-3xl text-ink">0</span>
+            <span class="text-xs font-bold text-neutral-600">dies</span>
+          </div>
+          <p class="text-[11px] font-bold text-neutral-600 mt-1">
+            Rècord: <strong id="water-best-streak" class="text-ink">0 dies</strong>
+          </p>
+        </div>
+
+        <div class="poster-card p-3.5">
+          <span class="text-[11px] font-bold uppercase text-vermilion">🔥 Ratxa Esport</span>
+          <div class="flex items-baseline gap-1.5 mt-1">
+            <span id="sport-current-streak" class="cutout-title text-3xl text-ink">0</span>
+            <span class="text-xs font-bold text-neutral-600">setm.</span>
+          </div>
+          <p class="text-[11px] font-bold text-neutral-600 mt-1">
+            Rècord: <strong id="sport-best-streak" class="text-ink">0 setm.</strong>
+          </p>
+        </div>
+      </section>
+
+      <section class="poster-card p-4 space-y-3">
+        <h3 class="cutout-title text-xl text-ink">📊 BALANÇ ACONSEGUIT VS NO ACONSEGUIT</h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-paper rounded-xl p-3 border-2 border-ink space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-cobalt uppercase">💧 Hidratació Diària</span>
+              <span id="water-success-rate" class="text-xs font-bold px-2 py-0.5 rounded bg-cobalt text-white">0%</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-center">
+              <div class="bg-white rounded-lg p-2 border border-ink">
+                <p id="water-achieved-count" class="cutout-title text-xl text-cobalt">0</p>
+                <p class="text-[10px] font-bold uppercase text-neutral-600">Aconseguits</p>
+              </div>
+              <div class="bg-white rounded-lg p-2 border border-ink">
+                <p id="water-missed-count" class="cutout-title text-vermilion">0</p>
+                <p class="text-[10px] font-bold uppercase text-neutral-600">No aconseguits</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-paper rounded-xl p-3 border-2 border-ink space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-vermilion uppercase">🏃 Esport Setmanal</span>
+              <span id="sport-success-rate" class="text-xs font-bold px-2 py-0.5 rounded bg-vermilion text-white">0%</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-center">
+              <div class="bg-white rounded-lg p-2 border border-ink">
+                <p id="sport-achieved-count" class="cutout-title text-xl text-cobalt">0</p>
+                <p class="text-[10px] font-bold uppercase text-neutral-600">Aconseguides</p>
+              </div>
+              <div class="bg-white rounded-lg p-2 border border-ink">
+                <p id="sport-missed-count" class="cutout-title text-vermilion">0</p>
+                <p class="text-[10px] font-bold uppercase text-neutral-600">No aconseguides</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="poster-card p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="cutout-title text-xl text-ink">🪜 ELS 10 NIVELLS</h3>
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-ink text-paper">10.200 XP</span>
+        </div>
+        <div id="levels-roadmap-list" class="space-y-2"></div>
+      </section>
+
+      <section class="poster-card p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="cutout-title text-xl text-ink">🏅 ASSOLIMENTS DE TEMPORADA</h3>
+          <span id="badges-progress-pill" class="text-xs font-bold px-2.5 py-0.5 rounded bg-ochre text-ink border border-ink">0 / 24</span>
+        </div>
+        <div id="badges-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+      </section>
+
+      <section class="bg-ochre/20 rounded-2xl border-2 border-ink shadow-[4px_4px_0px_#141413] p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="cutout-title text-lg text-ink">🏛️ TEMPORADES I HISTORIAL</h3>
+            <p class="text-xs font-bold text-neutral-700">Consulta les temporades tancades o inicia un nou cicle.</p>
+          </div>
+          <span id="rewards-season-badge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-ink text-paper border border-ink shrink-0">
+            TEMPORADA 1
+          </span>
+        </div>
+
+        <div id="rewards-archived-seasons-list" class="space-y-2">
+          <p class="text-xs font-bold text-neutral-600 bg-white rounded-xl p-3 border border-ink">Encara no hi ha temporades anteriors arxivades.</p>
+        </div>
+
+        <button type="button" onclick="openSeasonResetModal()" class="poster-btn w-full py-2.5 px-3 rounded-xl bg-vermilion text-white font-bold text-xs">
+          🔄 Tancar Temporada i Reiniciar Progrés
+        </button>
+      </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- PESTANYA 3: AVISOS I METES (Configuració + Núvol + Temporades + JSON) -->
+    <!-- ===================================================================== -->
+    <main id="view-settings" class="hidden space-y-4">
+
+      <section class="poster-card p-4 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="cutout-title text-2xl text-ink">🎯 AVISOS I METES</h2>
+          <span id="settings-unsaved-badge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded bg-vermilion text-white">Sense guardar</span>
+        </div>
+
+        <!-- Sincronització al Núvol (Firebase) -->
+        <div class="bg-cobalt/10 rounded-xl p-3.5 border-2 border-ink space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="cutout-title text-base text-cobalt">☁️ SINCRONITZACIÓ AL NÚVOL</h3>
+            <button type="button" onclick="syncFromCloudNow()" class="poster-btn px-2.5 py-1 rounded-lg bg-white text-ink font-bold text-[11px]">
+              🔄 Actualitzar ara
+            </button>
+          </div>
+          <p class="text-[11px] font-bold text-neutral-700">
+            Usa la mateixa clau en el mòbil i en l'ordinador perquè els canvis es guarden i compartisquen automàticament.
+          </p>
+          <div>
+            <label class="block text-xs font-bold text-ink mb-1">Clau de sincronització (sense espais)</label>
+            <input id="setting-cloud-sync-id" type="text" placeholder="corina-vitalflow" oninput="markSettingsDirty()" class="w-full px-3.5 py-2 rounded-xl bg-white border-2 border-ink font-bold text-sm" />
+          </div>
+          <p id="cloud-settings-status" class="text-[11px] font-bold text-neutral-700">Estat: comprovant connexió...</p>
+        </div>
+
+        <!-- Aigua -->
+        <div class="bg-paper rounded-xl p-3.5 border-2 border-ink space-y-3">
+          <h3 class="cutout-title text-base text-cobalt">💧 HIDRATACIÓ DIÀRIA</h3>
+
+          <div>
+            <label class="block text-xs font-bold text-ink mb-1">Meta diària d'aigua (ml)</label>
+            <input id="setting-water-goal" type="number" min="500" max="10000" step="100" oninput="markSettingsDirty()" class="w-full px-3.5 py-2 rounded-xl bg-white border-2 border-ink font-bold text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-ink mb-1">Avisar si passa temps sense beure:</label>
+            <select id="setting-water-reminder" onchange="markSettingsDirty()" class="w-full px-3.5 py-2 rounded-xl bg-white border-2 border-ink font-bold text-sm">
+              <option value="30">Cada 30 minuts</option>
+              <option value="45">Cada 45 minuts</option>
+              <option value="60">Cada 1 hora</option>
+              <option value="90">Cada 1 hora i 30 min</option>
+              <option value="120">Cada 2 hores</option>
+              <option value="180">Cada 3 hores</option>
+              <option value="0">Desactivat</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-bold text-ink mb-1">Silenci des de</label>
+              <input id="setting-quiet-start" type="time" onchange="markSettingsDirty()" class="w-full px-3 py-1.5 rounded-xl bg-white border-2 border-ink font-bold text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-ink mb-1">Silenci fins a</label>
+              <input id="setting-quiet-end" type="time" onchange="markSettingsDirty()" class="w-full px-3 py-1.5 rounded-xl bg-white border-2 border-ink font-bold text-xs" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Esport Setmanal -->
+        <div class="bg-paper rounded-xl p-3.5 border-2 border-ink space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="cutout-title text-base text-vermilion">🏃 ESPORT SETMANAL</h3>
+            <span id="settings-total-sport-preview" class="text-xs font-bold px-2.5 py-0.5 rounded bg-ink text-paper">Total: 3h 00m</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-bold text-cobalt mb-1">🔥 Càrdio setmanal (min)</label>
+              <input id="setting-cardio-minutes" type="number" min="0" max="2000" step="15" oninput="updateSettingsSportPreview(); markSettingsDirty();" class="w-full px-3 py-2 rounded-xl bg-white border-2 border-ink font-bold text-sm" />
+              <p id="setting-cardio-hours-hint" class="text-[11px] font-bold text-neutral-600 mt-0.5">= 2h 00m</p>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-vermilion mb-1">🏋️ Força setmanal (min)</label>
+              <input id="setting-strength-minutes" type="number" min="0" max="2000" step="15" oninput="updateSettingsSportPreview(); markSettingsDirty();" class="w-full px-3 py-2 rounded-xl bg-white border-2 border-ink font-bold text-sm" />
+              <p id="setting-strength-hours-hint" class="text-[11px] font-bold text-neutral-600 mt-0.5">= 1h 00m</p>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-ink mb-1">Avisar si passen dies sense fer esport:</label>
+            <select id="setting-sport-inactivity" onchange="markSettingsDirty()" class="w-full px-3.5 py-2 rounded-xl bg-white border-2 border-ink font-bold text-sm">
+              <option value="1">Més d'1 dia sense entrenar</option>
+              <option value="2">Més de 2 dies sense entrenar</option>
+              <option value="3">Més de 3 dies sense entrenar</option>
+              <option value="4">Més de 4 dies sense entrenar</option>
+              <option value="0">Desactivat</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Notificacions del mòbil / navegador i so -->
+        <div class="bg-paper rounded-xl p-3.5 border-2 border-ink space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="cutout-title text-base text-ink">🔔 NOTIFICACIONS MÒBIL</h3>
+              <p id="notification-permission-status" class="text-[11px] font-bold text-neutral-600">Estat: comprovant...</p>
+            </div>
+            <button type="button" onclick="requestNotificationPermission()" class="poster-btn px-3 py-1.5 rounded-xl bg-cobalt text-white font-bold text-xs shrink-0">
+              Activar Avisos
+            </button>
+          </div>
+
+          <label class="flex items-center gap-2 text-xs font-bold text-ink pt-1 cursor-pointer">
+            <input id="setting-sound-enabled" type="checkbox" onchange="markSettingsDirty()" class="w-4 h-4 accent-cobalt" />
+            <span>So suau en registrar o rebre alertes</span>
+          </label>
+        </div>
+
+        <button type="button" onclick="saveSettingsFromForm()" class="poster-btn w-full py-3 rounded-xl bg-ink text-paper cutout-title text-lg tracking-wider">
+          💾 GUARDAR CONFIGURACIÓ
+        </button>
+      </section>
+
+      <!-- Temporada Activa i Còpia JSON -->
+      <section class="bg-ochre/20 rounded-2xl border-2 border-ink shadow-[4px_4px_0px_#141413] p-4 sm:p-5 space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="cutout-title text-lg text-ink">🗓️ TEMPORADA ACTIVA I CÒPIA</h3>
+            <p class="text-xs font-bold text-neutral-700">Objectiu de temporada: 10.200 XP · Nivell 10</p>
+          </div>
+          <span id="season-number-badge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-ink text-paper border border-ink shrink-0">
+            TEMPORADA 1
+          </span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-white rounded-xl p-2.5 border-2 border-ink">
+            <p id="season-stat-days" class="cutout-title text-xl text-cobalt">0d</p>
+            <p class="text-[10px] font-bold text-neutral-600 uppercase">Dies aigua OK</p>
+          </div>
+          <div class="bg-white rounded-xl p-2.5 border-2 border-ink">
+            <p id="season-stat-xp" class="cutout-title text-xl text-ink">0</p>
+            <p class="text-[10px] font-bold text-neutral-600 uppercase">XP Acumulat</p>
+          </div>
+          <div class="bg-white rounded-xl p-2.5 border-2 border-ink">
+            <p id="season-stat-level" class="cutout-title text-xl text-vermilion">NV.1</p>
+            <p class="text-[10px] font-bold text-neutral-600 uppercase">Nivell Actual</p>
+          </div>
+        </div>
+
+        <div id="archived-seasons-box" class="hidden space-y-2 pt-1">
+          <p class="text-[11px] font-bold uppercase text-ink">🏛️ Temporades Anteriors:</p>
+          <div id="archived-seasons-list" class="space-y-2"></div>
+        </div>
+
+        <div class="pt-1">
+          <button type="button" onclick="openSeasonResetModal()" class="poster-btn w-full py-2.5 px-3 rounded-xl bg-vermilion text-white font-bold text-xs">
+            🔄 Tancar / Reiniciar
+          </button>
+        </div>
+
+        <!-- Còpia de seguretat JSON (Exportar / Importar) -->
+        <div class="bg-white rounded-xl p-3 border-2 border-ink space-y-2">
+          <p class="text-[11px] font-bold uppercase text-ink">📦 Còpia de seguretat (JSON)</p>
+          <p class="text-[11px] font-bold text-neutral-600">Exporta un fitxer JSON o importa'l per a conservar una còpia extra fora del núvol.</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="exportJsonBackup()" class="poster-btn py-2 px-2.5 rounded-xl bg-paper hover:bg-paperDark text-ink font-bold text-xs">
+              ⬇ Exportar JSON
+            </button>
+            <button type="button" onclick="triggerJsonImport()" class="poster-btn py-2 px-2.5 rounded-xl bg-paper hover:bg-paperDark text-cobalt font-bold text-xs">
+              ⬆ Importar JSON
+            </button>
+          </div>
+          <input id="import-json-input" type="file" accept="application/json,.json" onchange="handleJsonFileImport(event)" class="hidden" />
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODALS INTERACTIUS                                                      -->
+  <!-- ======================================================================= -->
+
+  <!-- Modal Aigua Personalitzada (+ ALTRE) -->
+  <div id="modal-custom-water" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+    <form onsubmit="event.preventDefault(); confirmCustomWater();" class="poster-card w-full max-w-sm p-5 pop-in space-y-3.5">
+      <div class="flex items-center justify-between">
+        <h3 class="cutout-title text-xl text-ink">💧 AFIG AIGUA PERSONALITZADA</h3>
+        <button type="button" onclick="closeModal('modal-custom-water')" class="text-ink font-bold px-2 py-0.5 rounded hover:bg-paperDark">✕</button>
+      </div>
+      <p class="text-xs font-bold text-neutral-600">Introdueix la quantitat en mil·lilitres (ml) per a sumar:</p>
+      <div class="grid grid-cols-4 gap-1.5">
+        <button type="button" onclick="document.getElementById('custom-water-input').value=200" class="poster-btn py-1.5 rounded-lg bg-paper text-xs font-bold">200ml</button>
+        <button type="button" onclick="document.getElementById('custom-water-input').value=330" class="poster-btn py-1.5 rounded-lg bg-paper text-xs font-bold">330ml</button>
+        <button type="button" onclick="document.getElementById('custom-water-input').value=750" class="poster-btn py-1.5 rounded-lg bg-paper text-xs font-bold">750ml</button>
+        <button type="button" onclick="document.getElementById('custom-water-input').value=1000" class="poster-btn py-1.5 rounded-lg bg-paper text-xs font-bold">1000ml</button>
+      </div>
+      <input id="custom-water-input" type="number" min="10" max="5000" step="10" value="330" class="w-full px-4 py-3 rounded-xl bg-paper border-2 border-ink text-2xl font-bold text-center" />
+      <div class="flex gap-2">
+        <button type="button" onclick="closeModal('modal-custom-water')" class="poster-btn flex-1 py-2.5 rounded-xl bg-paper text-ink font-bold text-sm">Cancel·lar</button>
+        <button type="submit" class="poster-btn flex-1 py-2.5 rounded-xl bg-cobalt text-white font-bold text-sm">Afegir</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Modal Gestionar Preses d'Aigua del Dia o Total del Dia -->
+  <div id="modal-water-logs-manager" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+    <div class="poster-card w-full max-w-sm p-5 pop-in space-y-3.5 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="cutout-title text-xl text-ink">💧 PRESES D'AIGUA DEL DIA</h3>
+        <button type="button" onclick="closeModal('modal-water-logs-manager')" class="text-ink font-bold px-2 py-0.5 rounded hover:bg-paperDark">✕</button>
+      </div>
+      <p id="water-manager-date-label" class="text-xs font-bold text-neutral-600 capitalize"></p>
+
+      <div id="water-manager-list" class="space-y-2"></div>
+
+      <form onsubmit="event.preventDefault(); confirmEditDayWaterFromManager();" class="bg-paper rounded-xl p-3 border-2 border-ink space-y-2">
+        <label class="block text-xs font-bold text-ink">O fixa directament el total del dia (ml):</label>
+        <div class="flex gap-2">
+          <input id="edit-day-water-input" type="number" min="0" max="15000" step="50" value="0" class="flex-1 px-3 py-2 rounded-xl bg-white border-2 border-ink text-base font-bold text-center" />
+          <button type="submit" class="poster-btn px-3.5 py-2 rounded-xl bg-cobalt text-white font-bold text-xs shrink-0">Guardar total</button>
+        </div>
+      </form>
+
+      <button type="button" onclick="closeModal('modal-water-logs-manager')" class="poster-btn w-full py-2.5 rounded-xl bg-paper text-ink font-bold text-sm">Tancar</button>
+    </div>
+  </div>
+
+  <!-- Modal Editar Una Presa d'Aigua Concreta -->
+  <div id="modal-edit-single-water" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+    <form onsubmit="event.preventDefault(); confirmEditSingleWater();" class="poster-card w-full max-w-sm p-5 pop-in space-y-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="cutout-title text-xl text-ink">✂️ EDITAR PRESA D'AIGUA</h3>
+        <button type="button" onclick="closeModal('modal-edit-single-water')" class="text-ink font-bold px-2 py-0.5 rounded hover:bg-paperDark">✕</button>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-ink mb-1">Quantitat (ml)</label>
+        <input id="single-water-ml-input" type="number" min="10" max="5000" step="10" value="250" class="w-full px-4 py-2.5 rounded-xl bg-paper border-2 border-ink text-xl font-bold text-center" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-ink mb-1">Etiqueta o hora</label>
+        <input id="single-water-time-input" type="text" maxlength="20" class="w-full px-3.5 py-2 rounded-xl bg-paper border-2 border-ink text-sm font-bold" />
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="closeModal('modal-edit-single-water')" class="poster-btn flex-1 py-2.5 rounded-xl bg-paper text-ink font-bold text-sm">Cancel·lar</button>
+        <button type="submit" class="poster-btn flex-1 py-2.5 rounded-xl bg-cobalt text-white font-bold text-sm">Guardar presa</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Modal Meta Ràpida d'Aigua -->
+  <div id="modal-water-goal" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+    <div class="poster-card w-full max-w-sm p-5 pop-in space-y-3">
+      <h3 class="cutout-title text-xl text-ink">🎯 META DIÀRIA D'AIGUA</h3>
+      <p class="text-xs font-bold text-neutral-600">Tria el teu objectiu diari en mil·lilitres:</p>
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" onclick="setQuickWaterGoal(1500)" class="poster-btn py-2 rounded-lg bg-paper text-ink font-bold text-xs">1500 ml</button>
+        <button type="button" onclick="setQuickWaterGoal(2000)" class="poster-btn py-2 rounded-lg bg-paper text-ink font-bold text-xs">2000 ml</button>
+        <button type="button" onclick="setQuickWaterGoal(2500)" class="poster-btn py-2 rounded-lg bg-paper text-ink font-bold text-xs">2500 ml</button>
+      </div>
+      <input id="quick-water-goal-input" type="number" min="500" max="10000" step="100" class="w-full px-4 py-3 rounded-xl bg-paper border-2 border-ink text-xl font-bold text-center" />
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="closeModal('modal-water-goal')" class="poster-btn flex-1 py-2.5 rounded-xl bg-paper text-ink font-bold text-sm">Cancel·lar</button>
+        <button type="button" onclick="confirmQuickWaterGoal()" class="poster-btn flex-1 py-2.5 rounded-xl bg-cobalt text-white font-bold text-sm">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Temps Personalitzat d'Esport (+ ALTRE) -->
+  <div id="modal-log-sport" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+    <form id="sport-log-form" onsubmit="event.preventDefault(); confirmLogSport();" class="poster-card w-full max-w-sm p-5 pop-in space-y-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <h3 id="modal-sport-title" class="cutout-title text-xl text-ink">🏃‍♂️ ESPORT PERSONALITZAT</h3>
+        <button type="button" onclick="closeModal('modal-log-sport')" class="text-ink font-bold px-2 py-0.5 rounded hover:bg-paperDark">✕</button>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-ink mb-1">Dia de l'entrenament</label>
+        <select id="sport-date-input" class="w-full px-3.5 py-2 rounded-xl bg-paper border-2 border-ink text-sm font-bold capitalize"></select>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-ink mb-1">Tipus d'exercici</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="modal-cat-cardio" onclick="setModalSportCategory('cardio')" class="py-2 px-3 rounded-xl border-2 border-ink font-bold text-xs bg-cobalt text-white transition">
+            🔥 CÀRDIO
+          </button>
+          <button type="button" id="modal-cat-strength" onclick="setModalSportCategory('strength')" class="py-2 px-3 rounded-xl border-2 border-ink font-bold text-xs bg-paper text-ink transition">
+            🏋️ FORÇA
+          </button>
+        </div>
+        <input type="hidden" id="sport-category-input" value="cardio" />
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-ink mb-1.5">Accessos ràpids</label>
+        <div class="grid grid-cols-6 gap-1.5">
+          <button type="button" onclick="setSportDurationPreset(10)" class="poster-btn py-1.5 rounded-lg bg-paper hover:bg-white text-ink font-bold text-xs">10m</button>
+          <button type="button" onclick="setSportDurationPreset(20)" class="poster-btn py-1.5 rounded-lg bg-paper hover:bg-white text-ink font-bold text-xs">20m</button>
+          <button type="button" onclick="setSportDurationPreset(40)" class="poster-btn py-1.5 rounded-lg bg-paper hover:bg-white text-ink font-bold text-xs">40m</button>
+          <button type="button" onclick="setSportDurationPreset(50)" class="poster-btn py-1.5 rounded-lg bg-paper hover:bg-white text-ink font-bold text-xs">50m</button>
+          <button type="button" onclick="setSportDurationPreset(75)" class="poster-btn py-1.5 rounded-lg bg-paper hover:bg-white text-ink font-bold text-xs">1h15</button>
+          <button type="button" onclick="setSportDurationPreset(90)" class="poster-btn py-1.5 rounded-lg bg-paper hover:bg-white text-ink font-bold text-xs">1h30</button>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-ink mb-1">Duració personalitzada (Hores i Minuts)</label>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <input id="sport-hours-input" type="number" min="0" max="10" step="1" value="0" oninput="syncHoursMinsToTotal()" class="w-full px-3 py-2.5 rounded-xl bg-paper border-2 border-ink text-xl font-bold text-center" />
+            <span class="block text-[10px] font-bold text-center text-neutral-600 mt-0.5 uppercase">Hores</span>
+          </div>
+          <div>
+            <input id="sport-minutes-input" type="number" min="0" max="600" step="1" value="40" oninput="syncHoursMinsToTotal()" class="w-full px-3 py-2.5 rounded-xl bg-paper border-2 border-ink text-xl font-bold text-center" />
+            <span class="block text-[10px] font-bold text-center text-neutral-600 mt-0.5 uppercase">Minuts</span>
+          </div>
+        </div>
+        <p id="sport-total-preview" class="text-xs font-bold text-cobalt text-center mt-1.5">Total a sumar: 40m (40 min)</p>
+        <p id="sport-duration-error" class="hidden text-[11px] font-bold text-vermilion mt-1 text-center">Introdueix almenys 1 minut (màxim 600 min).</p>
+      </div>
+
+      <div class="pt-1 flex gap-2">
+        <button type="button" onclick="closeModal('modal-log-sport')" class="poster-btn flex-1 py-2.5 rounded-xl bg-paper text-ink font-bold text-sm">Cancel·lar</button>
+        <button type="submit" class="poster-btn flex-1 py-2.5 rounded-xl bg-vermilion text-white font-bold text-sm">Guardar</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Modal Editar Temps Total de Càrdio i Força del Dia -->
+  <div id="modal-edit-day-sport" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+    <form onsubmit="event.preventDefault(); confirmEditDaySport();" class="poster-card w-full max-w-sm p-5 pop-in space-y-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="cutout-title text-xl text-ink">✂️ EDITAR ESPORT DEL DIA</h3>
+        <button type="button" onclick="closeModal('modal-edit-day-sport')" class="text-ink font-bold px-2 py-0.5 rounded hover:bg-paperDark">✕</button>
+      </div>
+      <p id="edit-day-sport-hint" class="text-xs font-bold text-neutral-600 capitalize">Ajusta els minuts totals de Càrdio i Força per a aquest dia:</p>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-bold text-cobalt mb-1">🔥 Càrdio (min)</label>
+          <input id="edit-day-cardio-input" type="number" min="0" max="600" step="1" value="0" class="w-full px-3 py-2.5 rounded-xl bg-paper border-2 border-ink text-lg font-bold text-center" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-vermilion mb-1">🏋️ Força (min)</label>
+          <input id="edit-day-strength-input" type="number" min="0" max="600" step="1" value="0" class="w-full px-3 py-2.5 rounded-xl bg-paper border-2 border-ink text-lg font-bold text-center" />
+        </div>
+      </div>
+
+      <div class="pt-1 flex gap-2">
+        <button type="button" onclick="closeModal('modal-edit-day-sport')" class="poster-btn flex-1 py-2.5 rounded-xl bg-paper text-ink font-bold text-sm">Cancel·lar</button>
+        <button type="submit" class="poster-btn flex-1 py-2.5 rounded-xl bg-cobalt text-white font-bold text-sm">Guardar dia</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Modal Confirmar Tancament / Reinici de Temporada -->
+  <div id="modal-season-reset" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+    <div class="poster-card w-full max-w-sm p-5 pop-in space-y-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="cutout-title text-xl text-ink">🔄 NOVA TEMPORADA</h3>
+        <button type="button" onclick="closeModal('modal-season-reset')" class="text-ink font-bold px-2 py-0.5 rounded hover:bg-paperDark">✕</button>
+      </div>
+      <p class="text-xs font-bold text-neutral-700 leading-relaxed">
+        Es guardarà un resum complet de la temporada actual en l'historial de temporades anteriors i es reiniciarà el progrés actiu per a començar una nova temporada.
+      </p>
+      <div id="season-reset-preview" class="bg-paper rounded-xl p-3 border-2 border-ink text-xs font-bold space-y-1"></div>
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="closeModal('modal-season-reset')" class="poster-btn flex-1 py-2.5 rounded-xl bg-paper text-ink font-bold text-sm">Cancel·lar</button>
+        <button type="button" onclick="confirmSeasonReset()" class="poster-btn flex-1 py-2.5 rounded-xl bg-vermilion text-white font-bold text-sm">Arxivar i Reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓ DE SINCRONITZACIÓ AL NÚVOL (FIREBASE REALTIME DATABASE)
+    // =========================================================================
+    const FIREBASE_DB_URL = "https://vitalflow-51c2b-default-rtdb.europe-west1.firebasedatabase.app";
+    const DEFAULT_CLOUD_SYNC_ID = "corina-vitalflow";
+    const SYNC_ID_STORAGE_KEY = "vitalflow_cloud_sync_id_v1";
+
+    // =========================================================================
+    // DEFINICIÓ DELS 10 NIVELLS TEMÀTICS (10.200 XP)
+    // =========================================================================
+    const LEVELS_CATALOG = [
+      { level: 1,  minXp: 0,     timeRef: 'Inici',            icon: '🌱', name: 'Llavor de paper',        desc: 'El primer traç de l\'hàbit. Comences la temporada.' },
+      { level: 2,  minXp: 350,   timeRef: '~2 setmanes',      icon: '💧', name: 'Gota constant',          desc: 'Dues setmanes sumant hidratació i primers entrenaments.' },
+      { level: 3,  minXp: 900,   timeRef: '~1 mes',           icon: '🌿', name: 'Brot en moviment',      desc: 'El teu primer mes complet combinant aigua i esport.' },
+      { level: 4,  minXp: 1750,  timeRef: '~2 mesos',         icon: '🔥', name: 'Pols actiu',             desc: 'Dos mesos consolidant la rutina setmanal.' },
+      { level: 5,  minXp: 2850,  timeRef: '~3 mesos',         icon: '🏋️', name: 'Forja de tinta',         desc: 'Primer trimestre superat amb equilibri entre càrdio i força.' },
+      { level: 6,  minXp: 4150,  timeRef: '~4,5 mesos',       icon: '🌳', name: 'Roure vital',            desc: 'Quasi mig any de constància real en aigua i moviment.' },
+      { level: 7,  minXp: 5650,  timeRef: '~6 mesos',         icon: '⚡', name: 'Motor imparable',        desc: 'Sis mesos encadenant metes diàries i setmanals.' },
+      { level: 8,  minXp: 7250,  timeRef: '~7,5 mesos',       icon: '🏔️', name: 'Cim de ferro',           desc: 'Disciplina sòlida entrant en la recta final.' },
+      { level: 9,  minXp: 8850,  timeRef: '~9 mesos',         icon: '🦅', name: 'Esperit indomable',      desc: 'Nou mesos de constància, a un pas del cim.' },
+      { level: 10, minXp: 10200, timeRef: '~10 mesos · Meta', icon: '👑', name: 'Llegenda VitalFlow',     desc: 'Objectiu màxim assolit.' }
+    ];
+
+    // =========================================================================
+    // UTILITATS DE DATES LOCALS I FORMAT EN VALENCIÀ
+    // =========================================================================
+    function formatLocalYMD(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getTodayStr() {
+      return formatLocalYMD(new Date());
+    }
+
+    function getWeekStartStr(dateStr = getTodayStr()) {
+      const d = new Date(dateStr + 'T12:00:00');
+      const day = d.getDay();
+      const diff = day === 0 ? -6 : 1 - day;
+      d.setDate(d.getDate() + diff);
+      return formatLocalYMD(d);
+    }
+
+    function getWeekDates(weekStartStr) {
+      const base = new Date(weekStartStr + 'T12:00:00');
+      const res = [];
+      for (let i = 0; i < 7; i++) {
+        const cur = new Date(base);
+        cur.setDate(base.getDate() + i);
+        res.push(formatLocalYMD(cur));
+      }
+      return res;
+    }
+
+    function formatShortMonthValencian(dateObj) {
+      const months = ['GEN.', 'FEB.', 'MARÇ', 'ABR.', 'MAIG', 'JUNY', 'JUL.', 'AG.', 'SET.', 'OCT.', 'NOV.', 'DES.'];
+      return `${dateObj.getDate()} ${months[dateObj.getMonth()]}`;
+    }
+
+    function formatWeekSpanValencian(weekStartStr) {
+      const dates = getWeekDates(weekStartStr);
+      const startObj = new Date(dates[0] + 'T12:00:00');
+      const endObj = new Date(dates[6] + 'T12:00:00');
+      return `setmana ${formatShortMonthValencian(startObj)}–${formatShortMonthValencian(endObj)}`;
+    }
+
+    function formatFriendlyDate(dateStr) {
+      const today = getTodayStr();
+      const d = new Date(dateStr + 'T12:00:00');
+      const formatted = d.toLocaleDateString('ca-ES', { weekday: 'long', day: 'numeric', month: 'short' });
+      return dateStr === today ? `Hui · ${formatted}` : formatted;
+    }
+
+    function formatMinutes(totalMins) {
+      const m = Math.max(0, Math.round(Number(totalMins) || 0));
+      const h = Math.floor(m / 60);
+      const rem = m % 60;
+      if (h === 0) return `${rem}m`;
+      return `${h}h ${String(rem).padStart(2, '0')}m`;
+    }
+
+    function setBarWidth(el, pct) {
+      if (!el) return;
+      const safePct = Math.max(0, Math.min(100, Number(pct) || 0));
+      el.style.width = `${safePct}%`;
+    }
+
+    // =========================================================================
+    // ESTAT GLOBAL, LOCALSTORAGE I MOTOR DE SINCRONITZACIÓ AL NÚVOL
+    // =========================================================================
+    const STORAGE_KEY = 'vitalflow_papercut_va_v1';
+
+    const defaultState = {
+      settings: {
+        waterGoalMl: 2000,
+        waterReminderMinutes: 60,
+        quietStart: '22:30',
+        quietEnd: '08:00',
+        cardioWeeklyMinutes: 120,
+        strengthWeeklyMinutes: 60,
+        sportInactivityDays: 2,
+        soundEnabled: true
+      },
+      seasonNumber: 1,
+      archivedSeasons: [],
+      waterDays: {},
+      sportWeeks: {},
+      quickSportCategory: 'cardio',
+      xp: 0,
+      lastWaterTimestamp: null,
+      lastWaterAlertTimestamp: null,
+      lastSportTimestamp: null,
+      lastSportAlertDate: null,
+      lastActiveDate: getTodayStr(),
+      updatedAt: 0
+    };
+
+    function sanitizeSyncId(raw) {
+      const cleaned = String(raw || '').trim().toLowerCase().replace(/[^a-z0-9-_]/g, '');
+      return cleaned || DEFAULT_CLOUD_SYNC_ID;
+    }
+
+    function getCloudSyncId() {
+      return sanitizeSyncId(localStorage.getItem(SYNC_ID_STORAGE_KEY) || DEFAULT_CLOUD_SYNC_ID);
+    }
+
+    function setCloudSyncId(newId) {
+      const clean = sanitizeSyncId(newId);
+      localStorage.setItem(SYNC_ID_STORAGE_KEY, clean);
+      return clean;
+    }
+
+    function isCloudConfigured() {
+      return typeof FIREBASE_DB_URL === 'string' &&
+        FIREBASE_DB_URL.startsWith('https://') &&
+        !FIREBASE_DB_URL.includes('PEGA_AQUI');
+    }
+
+    function getCloudEndpoint() {
+      const base = FIREBASE_DB_URL.replace(/\/+$/, '');
+      const syncId = encodeURIComponent(getCloudSyncId());
+      return `${base}/vitalflow/${syncId}.json`;
+    }
+
+    function updateCloudStatusUI(mode, detailText = '') {
+      const pill = document.getElementById('cloud-sync-pill');
+      const settingsStatus = document.getElementById('cloud-settings-status');
+
+      if (!isCloudConfigured()) {
+        if (pill) {
+          pill.textContent = '📴 Només local';
+          pill.className = 'cursor-pointer text-[10px] font-bold px-2 py-0.5 rounded-md bg-paper border border-ink text-neutral-600';
+        }
+        if (settingsStatus) {
+          settingsStatus.textContent = '⚠️ Falta configurar FIREBASE_DB_URL en index.html (ara mateix guarda en aquest navegador).';
+        }
+        return;
+      }
+
+      if (mode === 'saving') {
+        if (pill) {
+          pill.textContent = '⏳ Guardant...';
+          pill.className = 'cursor-pointer text-[10px] font-bold px-2 py-0.5 rounded-md bg-ochre/40 border border-ink text-ink';
+        }
+        if (settingsStatus) settingsStatus.textContent = '⏳ Pujant canvis al núvol...';
+      } else if (mode === 'synced') {
+        const nowStr = new Date().toLocaleTimeString('ca-ES', { hour: '2-digit', minute: '2-digit' });
+        if (pill) {
+          pill.textContent = '☁️ Núvol OK';
+          pill.className = 'cursor-pointer text-[10px] font-bold px-2 py-0.5 rounded-md bg-cobalt text-white border border-ink';
+        }
+        if (settingsStatus) {
+          settingsStatus.textContent = `✅ Sincronitzat al núvol (${nowStr}) · Clau: ${getCloudSyncId()}`;
+        }
+      } else if (mode === 'error') {
+        if (pill) {
+          pill.textContent = '⚠️ Sense xarxa';
+          pill.className = 'cursor-pointer text-[10px] font-bold px-2 py-0.5 rounded-md bg-vermilion text-white border border-ink';
+        }
+        if (settingsStatus) {
+          settingsStatus.textContent = `⚠️ Guardat localment (sense connexió amb el núvol${detailText ? ': ' + detailText : ''}).`;
+        }
+      }
+    }
+
+    function normalizeStateObject(parsed) {
+      if (!parsed || typeof parsed !== 'object') return structuredClone(defaultState);
+      const merged = {
+        ...structuredClone(defaultState),
+        ...parsed,
+        settings: {
+          ...defaultState.settings,
+          ...(parsed.settings || {})
+        }
+      };
+      const normalizedWater = {};
+      for (const [dStr, dVal] of Object.entries(merged.waterDays || {})) {
+        normalizedWater[dStr] = normalizeWaterDay(dVal, merged.settings.waterGoalMl);
+      }
+      merged.waterDays = normalizedWater;
+
+      const normalizedSport = {};
+      for (const [wStr, wVal] of Object.entries(merged.sportWeeks || {})) {
+        normalizedSport[wStr] = {
+          cardioGoal: Number(wVal?.cardioGoal ?? merged.settings.cardioWeeklyMinutes) || 0,
+          strengthGoal: Number(wVal?.strengthGoal ?? merged.settings.strengthWeeklyMinutes) || 0,
+          sessions: Array.isArray(wVal?.sessions) ? wVal.sessions : []
+        };
+      }
+      merged.sportWeeks = normalizedSport;
+      merged.archivedSeasons = Array.isArray(merged.archivedSeasons) ? merged.archivedSeasons : [];
+      merged.updatedAt = Number(merged.updatedAt) || 0;
+      return merged;
+    }
+
+    function normalizeWaterDay(dayObj, fallbackGoal) {
+      const goal = Number(dayObj?.goal) || fallbackGoal;
+      const rawLogs = Array.isArray(dayObj?.logs) ? dayObj.logs : [];
+      const logs = rawLogs.map((l, idx) => ({
+        id: l.id || `wl_${idx}_${Math.random().toString(36).slice(2, 7)}`,
+        ml: Math.max(0, Number(l.ml) || 0),
+        time: l.time || 'Presa'
+      }));
+      const logsSum = logs.reduce((acc, item) => acc + item.ml, 0);
+      const ml = logs.length > 0 ? logsSum : Math.max(0, Number(dayObj?.ml) || 0);
+      return { ml, goal, logs };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        return normalizeStateObject(JSON.parse(raw));
+      } catch (e) {
+        return structuredClone(defaultState);
+      }
+    }
+
+    let state = loadState();
+    let selectedDateStr = getTodayStr();
+    let activeTab = 'today';
+    let editingSportSessionId = null;
+    let editingWaterLogId = null;
+    let hasUnsavedSettingsDraft = false;
+    let cloudPushTimer = null;
+    let isPushingToCloud = false;
+
+    function persistLocalOnly() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('No s\'ha pogut guardar en localStorage:', e);
+      }
+    }
+
+    function saveState() {
+      state.updatedAt = Date.now();
+      persistLocalOnly();
+      scheduleCloudPush();
+    }
+
+    function scheduleCloudPush() {
+      if (!isCloudConfigured()) {
+        updateCloudStatusUI('unconfigured');
+        return;
+      }
+      updateCloudStatusUI('saving');
+      clearTimeout(cloudPushTimer);
+      cloudPushTimer = setTimeout(() => {
+        pushStateToCloud();
+      }, 450);
+    }
+
+    async function pushStateToCloud() {
+      if (!isCloudConfigured()) return;
+      isPushingToCloud = true;
+      try {
+        const res = await fetch(getCloudEndpoint(), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(state)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        updateCloudStatusUI('synced');
+      } catch (err) {
+        updateCloudStatusUI('error', err.message);
+      } finally {
+        isPushingToCloud = false;
+      }
+    }
+
+    async function pullStateFromCloud(forceOverwriteLocal = false) {
+      if (!isCloudConfigured()) {
+        updateCloudStatusUI('unconfigured');
+        return;
+      }
+      if (isPushingToCloud) return;
+
+      try {
+        const res = await fetch(getCloudEndpoint(), { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const remoteRaw = await res.json();
+
+        if (!remoteRaw || typeof remoteRaw !== 'object') {
+          if (state.updatedAt > 0) {
+            await pushStateToCloud();
+          } else {
+            updateCloudStatusUI('synced');
+          }
+          return;
+        }
+
+        const remoteState = normalizeStateObject(remoteRaw);
+        const localUpdated = Number(state.updatedAt) || 0;
+        const remoteUpdated = Number(remoteState.updatedAt) || 0;
+
+        if (forceOverwriteLocal || remoteUpdated > localUpdated) {
+          state = remoteState;
+          persistLocalOnly();
+          ensurePeriodsForDate(selectedDateStr);
+          renderAll();
+        } else if (localUpdated > remoteUpdated) {
+          await pushStateToCloud();
+          return;
+        }
+
+        updateCloudStatusUI('synced');
+      } catch (err) {
+        updateCloudStatusUI('error', err.message);
+      }
+    }
+
+    async function syncFromCloudNow() {
+      if (!isCloudConfigured()) {
+        showInAppBanner('☁️', 'NÚVOL NO CONFIGURAT', 'Enganxa la teua URL de Firebase en la variable FIREBASE_DB_URL del fitxer index.html.', null);
+        return;
+      }
+      updateCloudStatusUI('saving');
+      await pullStateFromCloud(false);
+    }
+
+    function ensurePeriodsForDate(dateStr) {
+      if (!state.waterDays[dateStr]) {
+        state.waterDays[dateStr] = {
+          ml: 0,
+          goal: state.settings.waterGoalMl,
+          logs: []
+        };
+      } else {
+        state.waterDays[dateStr] = normalizeWaterDay(state.waterDays[dateStr], state.settings.waterGoalMl);
+      }
+      const weekStart = getWeekStartStr(dateStr);
+      if (!state.sportWeeks[weekStart]) {
+        state.sportWeeks[weekStart] = {
+          cardioGoal: state.settings.cardioWeeklyMinutes,
+          strengthGoal: state.settings.strengthWeeklyMinutes,
+          sessions: []
+        };
+      }
+    }
+
+    function selectDate(dateStr) {
+      const today = getTodayStr();
+      if (dateStr > today) return;
+      selectedDateStr = dateStr;
+      ensurePeriodsForDate(selectedDateStr);
+      renderAll();
+    }
+
+    function shiftWeek(deltaWeeks) {
+      const today = getTodayStr();
+      const currentWeekStart = getWeekStartStr(today);
+      const selectedWeekStart = getWeekStartStr(selectedDateStr);
+
+      const d = new Date(selectedWeekStart + 'T12:00:00');
+      d.setDate(d.getDate() + deltaWeeks * 7);
+      const targetWeekStart = formatLocalYMD(d);
+
+      if (targetWeekStart >= currentWeekStart) {
+        selectedDateStr = today;
+      } else {
+        const dates = getWeekDates(targetWeekStart);
+        const dayIdx = new Date(selectedDateStr + 'T12:00:00').getDay();
+        const mappedIdx = dayIdx === 0 ? 6 : dayIdx - 1;
+        const candidate = dates[mappedIdx] || dates[0];
+        selectedDateStr = candidate <= today ? candidate : dates[0];
+      }
+
+      ensurePeriodsForDate(selectedDateStr);
+      renderAll();
+    }
+
+    function jumpToToday() {
+      selectedDateStr = getTodayStr();
+      ensurePeriodsForDate(selectedDateStr);
+      renderAll();
+    }
+
+    // =========================================================================
+    // SO SUAU WEB AUDIO API
+    // =========================================================================
+    function playTone(type = 'water') {
+      if (!state.settings.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        const now = ctx.currentTime;
+        if (type === 'goal') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.1);
+          osc.frequency.setValueAtTime(783.99, now + 0.2);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.start(now);
+          osc.stop(now + 0.45);
+        } else if (type === 'alert') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.setValueAtTime(554.37, now + 0.14);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(480, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.12);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        }
+      } catch (e) {}
+    }
+
+    function launchConfetti() {
+      const colors = ['#1B439C', '#D63A2F', '#E69F24', '#141413'];
+      for (let i = 0; i < 24; i++) {
+        const piece = document.createElement('div');
+        piece.style.position = 'fixed';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.top = '-12px';
+        piece.style.width = '10px';
+        piece.style.height = '10px';
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.border = '1.5px solid #141413';
+        piece.style.zIndex = '9999';
+        piece.style.pointerEvents = 'none';
+        piece.style.transition = `transform ${1 + Math.random()}s ease-out, opacity 1.3s ease-in`;
+        document.body.appendChild(piece);
+
+        requestAnimationFrame(() => {
+          piece.style.transform = `translateY(${80 + Math.random() * 25}vh) rotate(${Math.random() * 540}deg)`;
+          piece.style.opacity = '0';
+        });
+        setTimeout(() => piece.remove(), 1500);
+      }
+    }
+
+    // =========================================================================
+    // LÒGICA D'HIDRATACIÓ
+    // =========================================================================
+    function recalculateWaterDayTotal(dayData) {
+      dayData.ml = (dayData.logs || []).reduce((acc, l) => acc + (Number(l.ml) || 0), 0);
+    }
+
+    function applyDailyWaterXpDelta(wasCompleted, isNowCompleted, celebrate = false, dateStr = selectedDateStr, ml = 0) {
+      if (!wasCompleted && isNowCompleted) {
+        state.xp += 20;
+        if (celebrate) {
+          playTone('goal');
+          launchConfetti();
+          showInAppBanner(
+            '🎉',
+            dateStr === getTodayStr() ? '¡META DIÀRIA D\'AIGUA ACONSEGUIDA!' : '¡META D\'AIGUA COMPLETADA!',
+            `Has assolit ${ml} ml i guanyat +20 XP.`,
+            null
+          );
+        }
+      } else if (wasCompleted && !isNowCompleted) {
+        state.xp = Math.max(0, state.xp - 20);
+      }
+    }
+
+    function addWater(ml, targetDateStr = selectedDateStr) {
+      const cleanMl = Math.max(0, Math.round(Number(ml) || 0));
+      if (cleanMl <= 0) return;
+
+      ensurePeriodsForDate(targetDateStr);
+      const today = getTodayStr();
+      const dayData = state.waterDays[targetDateStr];
+      const wasCompleted = dayData.ml >= dayData.goal;
+
+      const now = new Date();
+      const timeLabel = targetDateStr === today
+        ? now.toLocaleTimeString('ca-ES', { hour: '2-digit', minute: '2-digit' })
+        : 'Editat';
+
+      dayData.logs.push({
+        id: 'wl_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
+        ml: cleanMl,
+        time: timeLabel
+      });
+      recalculateWaterDayTotal(dayData);
+
+      if (targetDateStr === today) {
+        state.lastWaterTimestamp = Date.now();
+        state.lastWaterAlertTimestamp = null;
+      }
+
+      const isNowCompleted = dayData.ml >= dayData.goal;
+      if (!wasCompleted && isNowCompleted) {
+        applyDailyWaterXpDelta(wasCompleted, isNowCompleted, true, targetDateStr, dayData.ml);
+      } else {
+        playTone('water');
+      }
+
+      saveState();
+      renderAll();
+      if (targetDateStr === today) checkRemindersLoop();
+    }
+
+    function undoLastWater() {
+      ensurePeriodsForDate(selectedDateStr);
+      const dayData = state.waterDays[selectedDateStr];
+      if (!dayData || !dayData.logs || dayData.logs.length === 0) return;
+
+      const wasCompleted = dayData.ml >= dayData.goal;
+      dayData.logs.pop();
+      recalculateWaterDayTotal(dayData);
+      const isNowCompleted = dayData.ml >= dayData.goal;
+
+      applyDailyWaterXpDelta(wasCompleted, isNowCompleted, false);
+      saveState();
+      renderAll();
+      if (!document.getElementById('modal-water-logs-manager').classList.contains('hidden')) {
+        renderWaterLogsManagerList();
+      }
+    }
+
+    function openCustomWaterModal() {
+      document.getElementById('modal-custom-water').classList.remove('hidden');
+      const input = document.getElementById('custom-water-input');
+      setTimeout(() => { input.focus(); input.select(); }, 30);
+    }
+
+    function confirmCustomWater() {
+      const val = parseInt(document.getElementById('custom-water-input').value, 10);
+      if (!isNaN(val) && val > 0) {
+        addWater(val);
+      }
+      closeModal('modal-custom-water');
+    }
+
+    function openWaterLogsManagerModal() {
+      ensurePeriodsForDate(selectedDateStr);
+      document.getElementById('water-manager-date-label').textContent = formatFriendlyDate(selectedDateStr);
+      renderWaterLogsManagerList();
+      document.getElementById('modal-water-logs-manager').classList.remove('hidden');
+    }
+
+    function renderWaterLogsManagerList() {
+      ensurePeriodsForDate(selectedDateStr);
+      const dayData = state.waterDays[selectedDateStr];
+      document.getElementById('edit-day-water-input').value = dayData.ml;
+
+      const container = document.getElementById('water-manager-list');
+      const logs = Array.isArray(dayData.logs) ? dayData.logs : [];
+      if (logs.length === 0) {
+        container.innerHTML = '<p class="text-xs font-bold text-neutral-500 bg-paper p-3 rounded-xl border border-ink">No hi ha preses individuals registrades en aquest dia.</p>';
+        return;
+      }
+
+      container.innerHTML = logs.map((l, idx) => `
+        <div class="flex items-center justify-between gap-2 bg-paper px-3 py-2 rounded-xl border-2 border-ink text-xs font-bold">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="px-2 py-0.5 rounded bg-cobalt text-white text-[10px] shrink-0">#${idx + 1}</span>
+            <span class="text-ink">${l.ml} ml</span>
+            <span class="text-neutral-500 truncate">· ${l.time}</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="openEditSingleWaterModal('${l.id}')" class="px-2 py-0.5 rounded bg-white border border-ink text-cobalt hover:bg-ochre/20" title="Editar presa">✎</button>
+            <button type="button" onclick="removeWaterLog('${l.id}')" class="px-2 py-0.5 rounded bg-white border border-ink text-vermilion hover:bg-vermilion/10" title="Eliminar presa">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openEditSingleWaterModal(logId) {
+      ensurePeriodsForDate(selectedDateStr);
+      const dayData = state.waterDays[selectedDateStr];
+      const item = (dayData.logs || []).find(l => l.id === logId);
+      if (!item) return;
+
+      editingWaterLogId = logId;
+      document.getElementById('single-water-ml-input').value = item.ml;
+      document.getElementById('single-water-time-input').value = item.time || 'Presa';
+      document.getElementById('modal-edit-single-water').classList.remove('hidden');
+      setTimeout(() => {
+        const inp = document.getElementById('single-water-ml-input');
+        inp.focus();
+        inp.select();
+      }, 30);
+    }
+
+    function confirmEditSingleWater() {
+      if (!editingWaterLogId) return;
+      const newMl = Math.max(0, parseInt(document.getElementById('single-water-ml-input').value, 10) || 0);
+      const newTime = (document.getElementById('single-water-time-input').value || '').trim() || 'Presa';
+
+      ensurePeriodsForDate(selectedDateStr);
+      const dayData = state.waterDays[selectedDateStr];
+      const wasCompleted = dayData.ml >= dayData.goal;
+
+      const idx = (dayData.logs || []).findIndex(l => l.id === editingWaterLogId);
+      if (idx !== -1) {
+        if (newMl <= 0) {
+          dayData.logs.splice(idx, 1);
+        } else {
+          dayData.logs[idx] = { ...dayData.logs[idx], ml: newMl, time: newTime };
+        }
+        recalculateWaterDayTotal(dayData);
+        const isNowCompleted = dayData.ml >= dayData.goal;
+        applyDailyWaterXpDelta(wasCompleted, isNowCompleted, true, selectedDateStr, dayData.ml);
+        saveState();
+        renderAll();
+        if (!document.getElementById('modal-water-logs-manager').classList.contains('hidden')) {
+          renderWaterLogsManagerList();
+        }
+      }
+
+      editingWaterLogId = null;
+      closeModal('modal-edit-single-water');
+    }
+
+    function removeWaterLog(logId) {
+      ensurePeriodsForDate(selectedDateStr);
+      const dayData = state.waterDays[selectedDateStr];
+      const wasCompleted = dayData.ml >= dayData.goal;
+
+      dayData.logs = (dayData.logs || []).filter(l => l.id !== logId);
+      recalculateWaterDayTotal(dayData);
+      const isNowCompleted = dayData.ml >= dayData.goal;
+
+      applyDailyWaterXpDelta(wasCompleted, isNowCompleted, false);
+      saveState();
+      renderAll();
+      if (!document.getElementById('modal-water-logs-manager').classList.contains('hidden')) {
+        renderWaterLogsManagerList();
+      }
+    }
+
+    function confirmEditDayWaterFromManager() {
+      const newVal = parseInt(document.getElementById('edit-day-water-input').value, 10);
+      if (!isNaN(newVal) && newVal >= 0) {
+        ensurePeriodsForDate(selectedDateStr);
+        const dayData = state.waterDays[selectedDateStr];
+        const wasCompleted = dayData.ml >= dayData.goal;
+
+        dayData.ml = newVal;
+        dayData.logs = newVal > 0
+          ? [{ id: 'wl_manual_' + Date.now(), ml: newVal, time: 'Manual' }]
+          : [];
+        const isNowCompleted = dayData.ml >= dayData.goal;
+
+        applyDailyWaterXpDelta(wasCompleted, isNowCompleted, true, selectedDateStr, dayData.ml);
+        saveState();
+        renderAll();
+        renderWaterLogsManagerList();
+      }
+    }
+
+    function openWaterGoalModal() {
+      document.getElementById('quick-water-goal-input').value = state.settings.waterGoalMl;
+      document.getElementById('modal-water-goal').classList.remove('hidden');
+    }
+
+    function setQuickWaterGoal(ml) {
+      document.getElementById('quick-water-goal-input').value = ml;
+    }
+
+    function confirmQuickWaterGoal() {
+      const val = parseInt(document.getElementById('quick-water-goal-input').value, 10);
+      if (!isNaN(val) && val >= 500) {
+        state.settings.waterGoalMl = val;
+        ensurePeriodsForDate(selectedDateStr);
+        state.waterDays[selectedDateStr].goal = val;
+        hasUnsavedSettingsDraft = false;
+        saveState();
+        renderAll();
+      }
+      closeModal('modal-water-goal');
+    }
+
+    // =========================================================================
+    // LÒGICA D'ESPORT SETMANAL PER TEMPS (CÀRDIO I FORÇA)
+    // =========================================================================
+    function getWeekSportTotals(weekData) {
+      const cardioGoal = Number(weekData?.cardioGoal ?? state.settings.cardioWeeklyMinutes) || 0;
+      const strengthGoal = Number(weekData?.strengthGoal ?? state.settings.strengthWeeklyMinutes) || 0;
+      const totalGoal = cardioGoal + strengthGoal;
+
+      const sessions = Array.isArray(weekData?.sessions) ? weekData.sessions : [];
+      let cardioMins = 0;
+      let strengthMins = 0;
+      for (const s of sessions) {
+        const mins = Number(s.minutes) || 0;
+        if (s.category === 'strength') strengthMins += mins;
+        else cardioMins += mins;
+      }
+
+      return {
+        cardioMins,
+        strengthMins,
+        totalMins: cardioMins + strengthMins,
+        cardioGoal,
+        strengthGoal,
+        totalGoal
+      };
+    }
+
+    function setQuickSportCategory(category) {
+      state.quickSportCategory = category === 'strength' ? 'strength' : 'cardio';
+      saveState();
+      renderSportSection();
+    }
+
+    function quickAddSportMinutes(minutes) {
+      const cat = state.quickSportCategory === 'strength' ? 'strength' : 'cardio';
+      logSportTime(cat, minutes, selectedDateStr);
+    }
+
+    function populateSportDateSelect(defaultDate) {
+      const select = document.getElementById('sport-date-input');
+      if (!select) return;
+      const today = getTodayStr();
+      const weekStart = getWeekStartStr(selectedDateStr);
+      const dates = getWeekDates(weekStart);
+
+      select.innerHTML = dates
+        .filter(d => d <= today)
+        .map(d => {
+          const label = d === today
+            ? `Hui (${new Date(d + 'T12:00:00').toLocaleDateString('ca-ES', { weekday: 'short', day: 'numeric' })})`
+            : new Date(d + 'T12:00:00').toLocaleDateString('ca-ES', { weekday: 'long', day: 'numeric', month: 'short' });
+          return `<option value="${d}" ${d === defaultDate ? 'selected' : ''}>${label}</option>`;
+        })
+        .join('');
+    }
+
+    function setModalSportCategory(category) {
+      const cat = category === 'strength' ? 'strength' : 'cardio';
+      document.getElementById('sport-category-input').value = cat;
+      const cardioBtn = document.getElementById('modal-cat-cardio');
+      const strengthBtn = document.getElementById('modal-cat-strength');
+
+      if (cat === 'cardio') {
+        cardioBtn.className = 'py-2 px-3 rounded-xl border-2 border-ink font-bold text-xs bg-cobalt text-white transition';
+        strengthBtn.className = 'py-2 px-3 rounded-xl border-2 border-ink font-bold text-xs bg-paper text-ink transition';
+      } else {
+        cardioBtn.className = 'py-2 px-3 rounded-xl border-2 border-ink font-bold text-xs bg-paper text-ink transition';
+        strengthBtn.className = 'py-2 px-3 rounded-xl border-2 border-ink font-bold text-xs bg-vermilion text-white transition';
+      }
+    }
+
+    function getCustomSportTotalMinutes() {
+      const h = Math.max(0, parseInt(document.getElementById('sport-hours-input')?.value, 10) || 0);
+      const m = Math.max(0, parseInt(document.getElementById('sport-minutes-input')?.value, 10) || 0);
+      return h * 60 + m;
+    }
+
+    function syncHoursMinsToTotal() {
+      const total = getCustomSportTotalMinutes();
+      const previewEl = document.getElementById('sport-total-preview');
+      const errorEl = document.getElementById('sport-duration-error');
+      if (errorEl) errorEl.classList.add('hidden');
+      if (previewEl) {
+        previewEl.textContent = total > 0 ? `Total a sumar: ${formatMinutes(total)} (${total} min)` : 'Total a sumar: 0m';
+      }
+    }
+
+    function setSportDurationPreset(totalMins) {
+      const h = Math.floor(totalMins / 60);
+      const m = totalMins % 60;
+      const hoursEl = document.getElementById('sport-hours-input');
+      const minsEl = document.getElementById('sport-minutes-input');
+      if (hoursEl) hoursEl.value = h;
+      if (minsEl) minsEl.value = m;
+      syncHoursMinsToTotal();
+    }
+
+    function openLogSportModal(sessionToEdit = null) {
+      const errorEl = document.getElementById('sport-duration-error');
+      if (errorEl) errorEl.classList.add('hidden');
+
+      if (sessionToEdit) {
+        editingSportSessionId = sessionToEdit.id;
+        document.getElementById('modal-sport-title').textContent = '✂️ EDITAR ENTRENAMENT';
+        populateSportDateSelect(sessionToEdit.date);
+        setModalSportCategory(sessionToEdit.category || 'cardio');
+        setSportDurationPreset(Number(sessionToEdit.minutes) || 30);
+      } else {
+        editingSportSessionId = null;
+        document.getElementById('modal-sport-title').textContent = '🏃‍♂️ ESPORT PERSONALITZAT';
+        populateSportDateSelect(selectedDateStr);
+        setModalSportCategory(state.quickSportCategory || 'cardio');
+        setSportDurationPreset(40);
+      }
+      document.getElementById('modal-log-sport').classList.remove('hidden');
+      const minsEl = document.getElementById('sport-minutes-input');
+      setTimeout(() => {
+        if (minsEl) {
+          minsEl.focus();
+          minsEl.select();
+        }
+      }, 30);
+    }
+
+    function editSportSessionById(sessionId) {
+      const weekStart = getWeekStartStr(selectedDateStr);
+      const weekData = state.sportWeeks[weekStart];
+      if (!weekData) return;
+      const found = weekData.sessions.find(s => s.id === sessionId);
+      if (found) openLogSportModal(found);
+    }
+
+    function confirmLogSport() {
+      const targetDate = document.getElementById('sport-date-input').value || selectedDateStr;
+      const category = document.getElementById('sport-category-input').value === 'strength' ? 'strength' : 'cardio';
+      const totalMinutes = getCustomSportTotalMinutes();
+      const errorEl = document.getElementById('sport-duration-error');
+
+      if (isNaN(totalMinutes) || totalMinutes < 1 || totalMinutes > 600) {
+        if (errorEl) errorEl.classList.remove('hidden');
+        document.getElementById('sport-minutes-input').focus();
+        return;
+      }
+
+      if (errorEl) errorEl.classList.add('hidden');
+      state.quickSportCategory = category;
+      if (editingSportSessionId) {
+        updateExistingSportSession(editingSportSessionId, targetDate, category, totalMinutes);
+      } else {
+        logSportTime(category, totalMinutes, targetDate);
+      }
+      editingSportSessionId = null;
+      closeModal('modal-log-sport');
+    }
+
+    function openEditDaySportModal() {
+      ensurePeriodsForDate(selectedDateStr);
+      const weekStart = getWeekStartStr(selectedDateStr);
+      const weekData = state.sportWeeks[weekStart];
+      const daySessions = weekData.sessions.filter(s => s.date === selectedDateStr);
+      const dayCardio = daySessions.filter(s => s.category !== 'strength').reduce((acc, s) => acc + (Number(s.minutes) || 0), 0);
+      const dayStrength = daySessions.filter(s => s.category === 'strength').reduce((acc, s) => acc + (Number(s.minutes) || 0), 0);
+
+      document.getElementById('edit-day-sport-hint').textContent =
+        `Ajusta els minuts totals de Càrdio i Força per a ${formatFriendlyDate(selectedDateStr)}:`;
+      document.getElementById('edit-day-cardio-input').value = dayCardio;
+      document.getElementById('edit-day-strength-input').value = dayStrength;
+      document.getElementById('modal-edit-day-sport').classList.remove('hidden');
+    }
+
+    function applyWeeklySportXpDelta(before, after) {
+      const wasTotalOk = before.totalGoal > 0 && before.totalMins >= before.totalGoal;
+      const isTotalOk = after.totalGoal > 0 && after.totalMins >= after.totalGoal;
+
+      const wasBalanceOk = before.cardioGoal > 0 && before.strengthGoal > 0 &&
+        before.cardioMins >= before.cardioGoal && before.strengthMins >= before.strengthGoal;
+      const isBalanceOk = after.cardioGoal > 0 && after.strengthGoal > 0 &&
+        after.cardioMins >= after.cardioGoal && after.strengthMins >= after.strengthGoal;
+
+      let xpDelta = 0;
+      if (!wasTotalOk && isTotalOk) xpDelta += 80;
+      else if (wasTotalOk && !isTotalOk) xpDelta -= 80;
+
+      if (!wasBalanceOk && isBalanceOk) xpDelta += 20;
+      else if (wasBalanceOk && !isBalanceOk) xpDelta -= 20;
+
+      state.xp = Math.max(0, state.xp + xpDelta);
+      return { unlockedTotal: !wasTotalOk && isTotalOk, unlockedBalance: !wasBalanceOk && isBalanceOk };
+    }
+
+    function confirmEditDaySport() {
+      const newCardio = Math.max(0, parseInt(document.getElementById('edit-day-cardio-input').value, 10) || 0);
+      const newStrength = Math.max(0, parseInt(document.getElementById('edit-day-strength-input').value, 10) || 0);
+
+      ensurePeriodsForDate(selectedDateStr);
+      const weekStart = getWeekStartStr(selectedDateStr);
+      const weekData = state.sportWeeks[weekStart];
+      const before = getWeekSportTotals(weekData);
+
+      weekData.sessions = weekData.sessions.filter(s => s.date !== selectedDateStr);
+      const ts = new Date(selectedDateStr + 'T12:00:00').getTime();
+
+      if (newCardio > 0) {
+        weekData.sessions.push({
+          id: 'sp_' + Date.now() + '_c',
+          date: selectedDateStr,
+          category: 'cardio',
+          minutes: newCardio,
+          timestamp: ts
+        });
+      }
+      if (newStrength > 0) {
+        weekData.sessions.push({
+          id: 'sp_' + (Date.now() + 1) + '_s',
+          date: selectedDateStr,
+          category: 'strength',
+          minutes: newStrength,
+          timestamp: ts
+        });
+      }
+
+      const after = getWeekSportTotals(weekData);
+      const res = applyWeeklySportXpDelta(before, after);
+      if (res.unlockedTotal || res.unlockedBalance) {
+        playTone('goal');
+        launchConfetti();
+      }
+
+      saveState();
+      renderAll();
+      closeModal('modal-edit-day-sport');
+    }
+
+    function updateExistingSportSession(sessionId, newDate, newCategory, newMinutes) {
+      const oldWeekStart = getWeekStartStr(selectedDateStr);
+      const newWeekStart = getWeekStartStr(newDate);
+      ensurePeriodsForDate(newDate);
+
+      const oldWeekData = state.sportWeeks[oldWeekStart];
+      if (!oldWeekData) return;
+      const idx = oldWeekData.sessions.findIndex(s => s.id === sessionId);
+      if (idx === -1) return;
+
+      const beforeOld = getWeekSportTotals(oldWeekData);
+      const beforeNew = newWeekStart !== oldWeekStart ? getWeekSportTotals(state.sportWeeks[newWeekStart]) : null;
+
+      const updatedSession = {
+        ...oldWeekData.sessions[idx],
+        date: newDate,
+        category: newCategory,
+        minutes: Number(newMinutes),
+        timestamp: new Date(newDate + 'T12:00:00').getTime()
+      };
+
+      if (newWeekStart === oldWeekStart) {
+        oldWeekData.sessions[idx] = updatedSession;
+        const afterOld = getWeekSportTotals(oldWeekData);
+        applyWeeklySportXpDelta(beforeOld, afterOld);
+      } else {
+        oldWeekData.sessions.splice(idx, 1);
+        state.sportWeeks[newWeekStart].sessions.push(updatedSession);
+        applyWeeklySportXpDelta(beforeOld, getWeekSportTotals(oldWeekData));
+        applyWeeklySportXpDelta(beforeNew, getWeekSportTotals(state.sportWeeks[newWeekStart]));
+      }
+
+      saveState();
+      renderAll();
+    }
+
+    function logSportTime(category, minutes, targetDateStr = selectedDateStr) {
+      const cleanMinutes = Number(minutes) || 0;
+      if (cleanMinutes <= 0) return;
+
+      ensurePeriodsForDate(targetDateStr);
+      const weekStart = getWeekStartStr(targetDateStr);
+      if (!state.sportWeeks[weekStart]) {
+        state.sportWeeks[weekStart] = {
+          cardioGoal: state.settings.cardioWeeklyMinutes,
+          strengthGoal: state.settings.strengthWeeklyMinutes,
+          sessions: []
+        };
+      }
+      const weekData = state.sportWeeks[weekStart];
+      if (!Array.isArray(weekData.sessions)) {
+        weekData.sessions = [];
+      }
+
+      const before = getWeekSportTotals(weekData);
+
+      weekData.sessions.push({
+        id: 'sp_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        date: targetDateStr,
+        category: category === 'strength' ? 'strength' : 'cardio',
+        minutes: cleanMinutes,
+        timestamp: new Date(targetDateStr + 'T12:00:00').getTime()
+      });
+
+      const sessionTime = new Date(targetDateStr + 'T12:00:00').getTime();
+      if (!state.lastSportTimestamp || sessionTime >= state.lastSportTimestamp) {
+        state.lastSportTimestamp = targetDateStr === getTodayStr() ? Date.now() : sessionTime;
+      }
+
+      const after = getWeekSportTotals(weekData);
+      const res = applyWeeklySportXpDelta(before, after);
+
+      if (res.unlockedTotal && res.unlockedBalance) {
+        playTone('goal');
+        launchConfetti();
+        showInAppBanner(
+          '🏆',
+          '¡SETMANA I EQUILIBRI PERFECTE!',
+          `Has completat ${formatMinutes(after.totalMins)} complint Càrdio i Força (+100 XP).`,
+          null
+        );
+      } else if (res.unlockedTotal) {
+        playTone('goal');
+        launchConfetti();
+        showInAppBanner(
+          '🏆',
+          '¡META SETMANAL D\'ESPORT ACONSEGUIDA!',
+          `Has completat ${formatMinutes(after.totalMins)} aquesta setmana (+80 XP).`,
+          null
+        );
+      } else if (res.unlockedBalance) {
+        playTone('goal');
+        launchConfetti();
+        showInAppBanner(
+          '⚖️',
+          '¡EQUILIBRI CÀRDIO + FORÇA ACONSEGUIT!',
+          `Complixes ambdós objectius per separat aquesta setmana (+20 XP extra).`,
+          null
+        );
+      } else {
+        playTone('water');
+      }
+
+      saveState();
+      renderAll();
+      checkRemindersLoop();
+    }
+
+    function undoLastSport() {
+      const weekStart = getWeekStartStr(selectedDateStr);
+      const weekData = state.sportWeeks[weekStart];
+      if (!weekData || weekData.sessions.length === 0) return;
+
+      const before = getWeekSportTotals(weekData);
+      weekData.sessions.pop();
+      const after = getWeekSportTotals(weekData);
+
+      applyWeeklySportXpDelta(before, after);
+      saveState();
+      renderAll();
+    }
+
+    function removeSportSession(sessionId) {
+      const weekStart = getWeekStartStr(selectedDateStr);
+      const weekData = state.sportWeeks[weekStart];
+      if (!weekData) return;
+      const idx = weekData.sessions.findIndex(s => s.id === sessionId);
+      if (idx === -1) return;
+
+      const before = getWeekSportTotals(weekData);
+      weekData.sessions.splice(idx, 1);
+      const after = getWeekSportTotals(weekData);
+
+      applyWeeklySportXpDelta(before, after);
+      saveState();
+      renderAll();
+    }
+
+    // =========================================================================
+    // MOTOR DE RECORDATORIS I NOTIFICACIONS WEB / MÒBIL
+    // =========================================================================
+    function isInsideQuietHours() {
+      const { quietStart, quietEnd } = state.settings;
+      if (!quietStart || !quietEnd) return false;
+      const now = new Date();
+      const curMins = now.getHours() * 60 + now.getMinutes();
+      const [sh, sm] = quietStart.split(':').map(Number);
+      const [eh, em] = quietEnd.split(':').map(Number);
+      const startMins = sh * 60 + sm;
+      const endMins = eh * 60 + em;
+
+      if (startMins <= endMins) {
+        return curMins >= startMins && curMins < endMins;
+      } else {
+        return curMins >= startMins || curMins < endMins;
+      }
+    }
+
+    function sendSystemNotification(title, body) {
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification(title, { body });
+        } catch (e) {}
+      }
+    }
+
+    function showInAppBanner(icon, title, body, actionHtml) {
+      const banner = document.getElementById('in-app-banner');
+      document.getElementById('banner-icon').textContent = icon;
+      document.getElementById('banner-title').textContent = title;
+      document.getElementById('banner-body').textContent = body;
+      const actionsEl = document.getElementById('banner-actions');
+      if (actionHtml) {
+        actionsEl.innerHTML = actionHtml;
+        actionsEl.classList.remove('hidden');
+      } else {
+        actionsEl.innerHTML = '';
+        actionsEl.classList.add('hidden');
+      }
+      banner.classList.remove('hidden');
+    }
+
+    function dismissBanner() {
+      document.getElementById('in-app-banner').classList.add('hidden');
+    }
+
+    function checkRemindersLoop() {
+      const today = getTodayStr();
+      if (state.lastActiveDate !== today) {
+        state.lastActiveDate = today;
+        if (selectedDateStr !== today) selectedDateStr = today;
+        ensurePeriodsForDate(today);
+        saveState();
+      }
+
+      renderWaterInactivityPill();
+      if (isInsideQuietHours()) return;
+
+      const reminderMins = Number(state.settings.waterReminderMinutes) || 0;
+      const todayWater = state.waterDays[today];
+      if (reminderMins > 0 && todayWater && todayWater.ml < todayWater.goal) {
+        const refTs = state.lastWaterTimestamp || new Date(today + 'T08:00:00').getTime();
+        const elapsedMins = (Date.now() - refTs) / 60000;
+        const sinceLastAlert = state.lastWaterAlertTimestamp
+          ? (Date.now() - state.lastWaterAlertTimestamp) / 60000
+          : Infinity;
+
+        if (elapsedMins >= reminderMins && sinceLastAlert >= reminderMins) {
+          state.lastWaterAlertTimestamp = Date.now();
+          saveState();
+          playTone('alert');
+          const msg = `Portes ${Math.floor(elapsedMins)} min sense registrar aigua. Et falten ${todayWater.goal - todayWater.ml} ml hui.`;
+          showInAppBanner(
+            '💧',
+            '¡HORA D\'HIDRATAR-TE!',
+            msg,
+            `<button type="button" onclick="addWater(250, '${today}'); dismissBanner();" class="px-3 py-1 rounded-lg bg-cobalt text-white text-xs font-bold border border-paper">+250 ml ara</button>`
+          );
+          sendSystemNotification('💧 VitalFlow · Recordatori d\'aigua', msg);
+        }
+      }
+
+      const inactivityDays = Number(state.settings.sportInactivityDays) || 0;
+      const weekStart = getWeekStartStr(today);
+      const weekTotals = getWeekSportTotals(state.sportWeeks[weekStart]);
+      if (inactivityDays > 0 && weekTotals.totalMins < weekTotals.totalGoal && state.lastSportAlertDate !== today) {
+        if (state.lastSportTimestamp) {
+          const daysWithoutSport = (Date.now() - state.lastSportTimestamp) / 86400000;
+          if (daysWithoutSport >= inactivityDays) {
+            state.lastSportAlertDate = today;
+            saveState();
+            playTone('alert');
+            const rem = formatMinutes(weekTotals.totalGoal - weekTotals.totalMins);
+            const msg = `Portes ${Math.floor(daysWithoutSport)} dies sense entrenar. Et falten ${rem} aquesta setmana.`;
+            showInAppBanner(
+              '🏃',
+              '¡MOMENT DE MOURE\'S!',
+              msg,
+              `<button type="button" onclick="logSportTime('cardio', 30, '${today}'); dismissBanner();" class="px-3 py-1 rounded-lg bg-vermilion text-white text-xs font-bold border border-paper">+30m Càrdio ara</button>`
+            );
+            sendSystemNotification('🏃 VitalFlow · Esport setmanal', msg);
+          }
+        }
+      }
+    }
+
+    function requestNotificationPermission() {
+      if (!('Notification' in window)) {
+        updateNotificationStatusLabel();
+        return;
+      }
+      Notification.requestPermission().then(() => {
+        updateNotificationStatusLabel();
+      });
+    }
+
+    function updateNotificationStatusLabel() {
+      const el = document.getElementById('notification-permission-status');
+      if (!el) return;
+      if (!('Notification' in window)) {
+        el.textContent = 'Aquest navegador no admet notificacions natives (s\'usaran alertes en pantalla).';
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        el.textContent = '✅ Permís concedit · Notificacions actives en el dispositiu.';
+      } else if (Notification.permission === 'denied') {
+        el.textContent = '⛔ Bloquejades en el navegador (activa-les en la configuració del lloc).';
+      } else {
+        el.textContent = '🔔 Pendent d\'activar (prem el botó per a permetre avisos).';
+      }
+    }
+
+    // =========================================================================
+    // ESTADÍSTIQUES, RATXES I CÀLCUL DE NIVELLS
+    // =========================================================================
+    function computeWaterStats() {
+      const today = getTodayStr();
+      const entries = Object.entries(state.waterDays).sort((a, b) => a[0].localeCompare(b[0]));
+
+      let achieved = 0;
+      let missed = 0;
+      let totalMlAllTime = 0;
+      let bestStreak = 0;
+      let runningStreak = 0;
+
+      for (const [dateStr, data] of entries) {
+        totalMlAllTime += Number(data.ml) || 0;
+        const ok = (Number(data.ml) || 0) >= (Number(data.goal) || 2000);
+        if (ok) {
+          achieved++;
+          runningStreak++;
+          if (runningStreak > bestStreak) bestStreak = runningStreak;
+        } else {
+          if (dateStr < today) missed++;
+          runningStreak = 0;
+        }
+      }
+
+      let currentStreak = 0;
+      const cursor = new Date(today + 'T12:00:00');
+      const todayData = state.waterDays[today];
+      if (!todayData || (Number(todayData.ml) || 0) < (Number(todayData.goal) || 2000)) {
+        cursor.setDate(cursor.getDate() - 1);
+      }
+      while (true) {
+        const dStr = formatLocalYMD(cursor);
+        const rec = state.waterDays[dStr];
+        if (rec && (Number(rec.ml) || 0) >= (Number(rec.goal) || 2000)) {
+          currentStreak++;
+          cursor.setDate(cursor.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+
+      return { achieved, missed, currentStreak, bestStreak, totalMlAllTime };
+    }
+
+    function computeSportStats() {
+      const currentWeekStart = getWeekStartStr(getTodayStr());
+      const entries = Object.entries(state.sportWeeks).sort((a, b) => a[0].localeCompare(b[0]));
+
+      let achieved = 0;
+      let missed = 0;
+      let balancedWeeks = 0;
+      let totalCardioAllTime = 0;
+      let totalStrengthAllTime = 0;
+      let totalSportAllTime = 0;
+      let bestStreak = 0;
+      let runningStreak = 0;
+
+      for (const [weekStart, wData] of entries) {
+        const t = getWeekSportTotals(wData);
+        totalCardioAllTime += t.cardioMins;
+        totalStrengthAllTime += t.strengthMins;
+        totalSportAllTime += t.totalMins;
+
+        const ok = t.totalGoal > 0 && t.totalMins >= t.totalGoal;
+        const balanced = t.cardioGoal > 0 && t.strengthGoal > 0 &&
+          t.cardioMins >= t.cardioGoal && t.strengthMins >= t.strengthGoal;
+
+        if (balanced) balancedWeeks++;
+
+        if (ok) {
+          achieved++;
+          runningStreak++;
+          if (runningStreak > bestStreak) bestStreak = runningStreak;
+        } else {
+          if (weekStart < currentWeekStart) missed++;
+          runningStreak = 0;
+        }
+      }
+
+      let currentStreak = 0;
+      const cursor = new Date(currentWeekStart + 'T12:00:00');
+      const curTotals = getWeekSportTotals(state.sportWeeks[currentWeekStart]);
+      if (!(curTotals.totalGoal > 0 && curTotals.totalMins >= curTotals.totalGoal)) {
+        cursor.setDate(cursor.getDate() - 7);
+      }
+      while (true) {
+        const wStr = formatLocalYMD(cursor);
+        const rec = state.sportWeeks[wStr];
+        if (rec) {
+          const t = getWeekSportTotals(rec);
+          if (t.totalGoal > 0 && t.totalMins >= t.totalGoal) {
+            currentStreak++;
+            cursor.setDate(cursor.getDate() - 7);
+            continue;
+          }
+        }
+        break;
+      }
+
+      return {
+        achieved,
+        missed,
+        balancedWeeks,
+        currentStreak,
+        bestStreak,
+        totalCardioAllTime,
+        totalStrengthAllTime,
+        totalSportAllTime
+      };
+    }
+
+    function getLevelInfo(xp) {
+      let current = LEVELS_CATALOG[0];
+      let next = null;
+      for (let i = 0; i < LEVELS_CATALOG.length; i++) {
+        if (xp >= LEVELS_CATALOG[i].minXp) {
+          current = LEVELS_CATALOG[i];
+          next = LEVELS_CATALOG[i + 1] || null;
+        }
+      }
+      let pct = 100;
+      let remainingXp = 0;
+      if (next) {
+        const span = next.minXp - current.minXp;
+        const progress = xp - current.minXp;
+        pct = Math.max(0, Math.min(100, Math.round((progress / span) * 100)));
+        remainingXp = Math.max(0, next.minXp - xp);
+      }
+      return { current, next, pct, remainingXp };
+    }
+
+    // =========================================================================
+    // RENDERITZAT DE LA INTERFÍCIE
+    // =========================================================================
+    function renderAll() {
+      ensurePeriodsForDate(selectedDateStr);
+      renderHeader();
+      renderWeekSelector();
+      renderWaterSection();
+      renderSportSection();
+      renderRewardsSection();
+      if (!hasUnsavedSettingsDraft) {
+        syncSettingsFormFromState();
+      }
+      updateNotificationStatusLabel();
+    }
+
+    function renderHeader() {
+      const lvl = getLevelInfo(state.xp);
+      document.getElementById('header-date-subtitle').textContent = formatFriendlyDate(selectedDateStr);
+      document.getElementById('header-level-pill').textContent = `NV. ${lvl.current.level}`;
+      document.getElementById('header-xp-label').textContent = `${state.xp} XP`;
+    }
+
+    function renderWeekSelector() {
+      const today = getTodayStr();
+      const currentWeekStart = getWeekStartStr(today);
+      const weekStart = getWeekStartStr(selectedDateStr);
+      const dates = getWeekDates(weekStart);
+      const dayLetters = ['Dl', 'Dm', 'Dc', 'Dj', 'Dv', 'Ds', 'Dg'];
+      const weekData = state.sportWeeks[weekStart] || { sessions: [] };
+
+      const rangeLabel = document.getElementById('week-range-label');
+      const startObj = new Date(dates[0] + 'T12:00:00');
+      const endObj = new Date(dates[6] + 'T12:00:00');
+      const spanText = `${formatShortMonthValencian(startObj)}–${formatShortMonthValencian(endObj)}`;
+      rangeLabel.textContent = weekStart === currentWeekStart
+        ? `📆 Setmana actual (${spanText})`
+        : `📆 ${spanText}`;
+
+      const nextWeekBtn = document.getElementById('next-week-btn');
+      const isCurrentWeek = weekStart >= currentWeekStart;
+      nextWeekBtn.disabled = isCurrentWeek;
+      nextWeekBtn.classList.toggle('opacity-40', isCurrentWeek);
+      nextWeekBtn.classList.toggle('cursor-not-allowed', isCurrentWeek);
+
+      const container = document.getElementById('week-day-selector');
+      container.innerHTML = dates.map((dStr, idx) => {
+        const isFuture = dStr > today;
+        const isSelected = dStr === selectedDateStr;
+        const isToday = dStr === today;
+        const dayNum = Number(dStr.split('-')[2]);
+
+        const wRec = state.waterDays[dStr];
+        const waterOk = wRec && wRec.ml >= wRec.goal;
+        const hasSport = (weekData.sessions || []).some(s => s.date === dStr);
+
+        let btnClass = 'bg-paper text-ink border-ink hover:bg-white';
+        if (isFuture) {
+          btnClass = 'bg-paperDark/60 text-neutral-400 border-neutral-300 cursor-not-allowed';
+        } else if (isSelected) {
+          btnClass = 'bg-ink text-paper border-ink shadow-[2px_2px_0px_#D63A2F]';
+        } else if (isToday) {
+          btnClass = 'bg-ochre/25 text-ink border-ink';
+        }
+
+        return `
+          <button type="button" ${isFuture ? 'disabled' : `onclick="selectDate('${dStr}')"`}
+            class="py-2 px-1 rounded-xl border-2 flex flex-col items-center justify-center transition ${btnClass}">
+            <span class="text-[10px] font-bold opacity-80">${dayLetters[idx]}</span>
+            <span class="cutout-title text-base leading-tight">${dayNum}</span>
+            <span class="flex items-center gap-0.5 mt-0.5 h-2">
+              ${waterOk ? '<span class="w-1.5 h-1.5 rounded-full bg-cobalt"></span>' : ''}
+              ${hasSport ? '<span class="w-1.5 h-1.5 rounded-full bg-vermilion"></span>' : ''}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      const backBtn = document.getElementById('back-to-today-btn');
+      if (selectedDateStr !== today) {
+        if (backBtn) backBtn.classList.remove('hidden');
+      } else {
+        if (backBtn) backBtn.classList.add('hidden');
+      }
+    }
+
+    function renderWaterInactivityPill() {
+      const pill = document.getElementById('water-inactivity-pill');
+      if (!pill) return;
+      const today = getTodayStr();
+      if (selectedDateStr !== today) {
+        pill.textContent = '📅 Un altre dia';
+        return;
+      }
+      if (!state.lastWaterTimestamp) {
+        pill.textContent = '⏱️ Sense preses hui';
+        return;
+      }
+      const mins = Math.floor((Date.now() - state.lastWaterTimestamp) / 60000);
+      if (mins < 1) pill.textContent = '⏱️ Fa un instant';
+      else if (mins < 60) pill.textContent = `⏱️ Fa ${mins} min`;
+      else pill.textContent = `⏱️ Fa ${Math.floor(mins / 60)}h ${mins % 60}m`;
+    }
+
+    function renderWaterSection() {
+      const dayData = state.waterDays[selectedDateStr];
+      const ml = Number(dayData.ml) || 0;
+      const goal = Number(dayData.goal) || state.settings.waterGoalMl;
+      const pct = goal > 0 ? Math.min(100, Math.round((ml / goal) * 100)) : 0;
+      const remaining = Math.max(0, goal - ml);
+
+      document.getElementById('water-goal-btn-val').textContent = goal;
+      document.getElementById('water-goal-ml').textContent = goal;
+      document.getElementById('water-current-ml').textContent = `${ml} ml`;
+      document.getElementById('water-percent-label').textContent = `${pct}%`;
+      document.getElementById('waterTankFill').style.height = `${pct}%`;
+
+      const remEl = document.getElementById('water-remaining-text');
+      if (remaining === 0 && goal > 0) {
+        const extra = ml - goal;
+        remEl.textContent = extra > 0
+          ? `🎉 ¡Meta aconseguida! (+${extra} ml extra)`
+          : '🎉 ¡Meta diària completada!';
+      } else {
+        remEl.textContent = `🎯 Et falten ${remaining} ml per al teu objectiu`;
+      }
+
+      renderWaterInactivityPill();
+
+      const logsContainer = document.getElementById('water-logs-list');
+      const logs = Array.isArray(dayData.logs) ? dayData.logs : [];
+      if (logs.length === 0) {
+        logsContainer.innerHTML = '<p class="text-[11px] font-bold text-neutral-500">Sense preses registrades en aquest dia.</p>';
+      } else {
+        logsContainer.innerHTML = logs.slice().reverse().map(l => `
+          <div class="flex items-center justify-between gap-2 bg-paper px-3 py-1.5 rounded-xl border border-ink text-xs font-bold">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="px-2 py-0.5 rounded bg-cobalt text-white text-[10px] shrink-0">💧 +${l.ml}ml</span>
+              <span class="text-neutral-600 truncate">${l.time}</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="openEditSingleWaterModal('${l.id}')" class="px-2 py-0.5 rounded bg-white border border-ink text-cobalt hover:bg-ochre/20" title="Editar presa">✎</button>
+              <button type="button" onclick="removeWaterLog('${l.id}')" class="px-2 py-0.5 rounded bg-white border border-ink text-vermilion hover:bg-vermilion/10" title="Eliminar presa">✕</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderSportSection() {
+      const today = getTodayStr();
+      const weekStart = getWeekStartStr(selectedDateStr);
+      ensurePeriodsForDate(selectedDateStr);
+      const weekData = state.sportWeeks[weekStart];
+      const totals = getWeekSportTotals(weekData);
+
+      const totalPct = totals.totalGoal > 0 ? Math.min(100, Math.round((totals.totalMins / totals.totalGoal) * 100)) : 0;
+      const cardioPct = totals.cardioGoal > 0 ? Math.min(100, Math.round((totals.cardioMins / totals.cardioGoal) * 100)) : 0;
+      const strengthPct = totals.strengthGoal > 0 ? Math.min(100, Math.round((totals.strengthMins / totals.strengthGoal) * 100)) : 0;
+
+      const totalLeft = Math.max(0, totals.totalGoal - totals.totalMins);
+      const cardioLeft = Math.max(0, totals.cardioGoal - totals.cardioMins);
+      const strengthLeft = Math.max(0, totals.strengthGoal - totals.strengthMins);
+
+      const selectedDayMinutes = (weekData.sessions || [])
+        .filter(s => s.date === selectedDateStr)
+        .reduce((sum, s) => sum + (Number(s.minutes) || 0), 0);
+
+      const weekSpan = formatWeekSpanValencian(weekStart);
+      document.getElementById('sport-weekly-header-line').textContent =
+        `${formatMinutes(totals.totalMins)} de ${formatMinutes(totals.totalGoal)} setmanals (${weekSpan})`;
+
+      document.getElementById('sport-goal-btn-val').textContent = formatMinutes(totals.totalGoal);
+      document.getElementById('sport-percent-badge').textContent = `${totalPct}%`;
+
+      setBarWidth(document.getElementById('sportTotalBar'), totalPct);
+
+      const dayShortLabel = selectedDateStr === today
+        ? 'Hui'
+        : new Date(selectedDateStr + 'T12:00:00').toLocaleDateString('ca-ES', { weekday: 'short', day: 'numeric' });
+      document.getElementById('sport-selected-day-summary').textContent = `${dayShortLabel}: ${formatMinutes(selectedDayMinutes)}`;
+
+      const remEl = document.getElementById('sport-remaining-text');
+      if (totalLeft === 0 && totals.totalGoal > 0) {
+        const extra = totals.totalMins - totals.totalGoal;
+        remEl.textContent = extra > 0
+          ? `🎉 ¡Meta setmanal aconseguida! (+${formatMinutes(extra)} extra)`
+          : '🎉 ¡Objectiu setmanal completat!';
+      } else {
+        remEl.textContent = `🎯 Et falten ${formatMinutes(totalLeft)} aquesta setmana`;
+      }
+
+      document.getElementById('cardio-current-label').textContent = formatMinutes(totals.cardioMins);
+      document.getElementById('cardio-goal-label').textContent = formatMinutes(totals.cardioGoal);
+      setBarWidth(document.getElementById('cardioBar'), cardioPct);
+      document.getElementById('cardio-remaining-label').textContent = (cardioLeft === 0 && totals.cardioGoal > 0)
+        ? '✅ Meta de càrdio aconseguida'
+        : `Falten ${formatMinutes(cardioLeft)}`;
+
+      document.getElementById('strength-current-label').textContent = formatMinutes(totals.strengthMins);
+      document.getElementById('strength-goal-label').textContent = formatMinutes(totals.strengthGoal);
+      setBarWidth(document.getElementById('strengthBar'), strengthPct);
+      document.getElementById('strength-remaining-label').textContent = (strengthLeft === 0 && totals.strengthGoal > 0)
+        ? '✅ Meta de força aconseguida'
+        : `Falta ${formatMinutes(strengthLeft)}`;
+
+      const quickCat = state.quickSportCategory === 'strength' ? 'strength' : 'cardio';
+      const cardioCatBtn = document.getElementById('quick-cat-cardio');
+      const strengthCatBtn = document.getElementById('quick-cat-strength');
+      if (quickCat === 'cardio') {
+        cardioCatBtn.className = 'py-2 px-3 rounded-xl border-2 border-ink font-bold text-xs bg-cobalt text-white transition';
+        strengthCatBtn.className = 'py-2 px-3 rounded-xl border-2 border-ink font-bold text-xs bg-paper text-ink transition';
+      } else {
+        cardioCatBtn.className = 'py-2 px-3 rounded-xl border-2 border-ink font-bold text-xs bg-paper text-ink transition';
+        strengthCatBtn.className = 'py-2 px-3 rounded-xl border-2 border-ink font-bold text-xs bg-vermilion text-white transition';
+      }
+
+      const listContainer = document.getElementById('sport-sessions-list');
+      const sessions = Array.isArray(weekData.sessions) ? weekData.sessions : [];
+      if (sessions.length === 0) {
+        listContainer.innerHTML = '<p class="text-[11px] font-bold text-neutral-500">Encara no hi ha entrenaments registrats en aquesta setmana.</p>';
+      } else {
+        listContainer.innerHTML = sessions.slice().reverse().map(s => {
+          const isStrength = s.category === 'strength';
+          const badgeClass = isStrength ? 'bg-vermilion text-white' : 'bg-cobalt text-white';
+          const label = isStrength ? '🏋️ Força' : '🔥 Càrdio';
+          const dateLabel = new Date(s.date + 'T12:00:00').toLocaleDateString('ca-ES', { weekday: 'short', day: 'numeric' });
+          return `
+            <div class="flex items-center justify-between gap-2 bg-paper px-3 py-2 rounded-xl border border-ink text-xs font-bold">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="px-2 py-0.5 rounded text-[10px] ${badgeClass} shrink-0">${label}</span>
+                <span class="text-ink">${formatMinutes(s.minutes)}</span>
+                <span class="text-neutral-500 capitalize truncate">· ${dateLabel}</span>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="editSportSessionById('${s.id}')" class="px-2 py-0.5 rounded bg-white border border-ink text-cobalt hover:bg-ochre/20" title="Editar sessió">✎</button>
+                <button type="button" onclick="removeSportSession('${s.id}')" class="px-2 py-0.5 rounded bg-white border border-ink text-vermilion hover:bg-vermilion/10" title="Eliminar sessió">✕</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderRewardsSection() {
+      const wStats = computeWaterStats();
+      const sStats = computeSportStats();
+      const lvlInfo = getLevelInfo(state.xp);
+
+      document.getElementById('ecosystem-avatar').textContent = lvlInfo.current.icon;
+      document.getElementById('reward-level-badge').textContent = `NIVELL ${lvlInfo.current.level}`;
+      document.getElementById('reward-level-title').textContent = lvlInfo.current.name;
+      document.getElementById('reward-level-desc').textContent = lvlInfo.current.desc;
+
+      if (lvlInfo.next) {
+        document.getElementById('xp-progress-label').textContent = `${state.xp} / ${lvlInfo.next.minXp} XP`;
+        document.getElementById('xp-remaining-label').textContent = `Falten ${lvlInfo.remainingXp} XP per a Nv.${lvlInfo.next.level}`;
+      } else {
+        document.getElementById('xp-progress-label').textContent = `${state.xp} XP · ¡MÀXIM!`;
+        document.getElementById('xp-remaining-label').textContent = 'Objectiu màxim assolit';
+      }
+      setBarWidth(document.getElementById('xpProgressBar'), lvlInfo.pct);
+
+      document.getElementById('water-current-streak').textContent = wStats.currentStreak;
+      document.getElementById('water-best-streak').textContent = `${wStats.bestStreak} dies`;
+      document.getElementById('sport-current-streak').textContent = sStats.currentStreak;
+      document.getElementById('sport-best-streak').textContent = `${sStats.bestStreak} setm.`;
+
+      const totalWaterTracked = wStats.achieved + wStats.missed;
+      const waterRate = totalWaterTracked > 0 ? Math.round((wStats.achieved / totalWaterTracked) * 100) : 0;
+      document.getElementById('water-success-rate').textContent = `${waterRate}%`;
+      document.getElementById('water-achieved-count').textContent = wStats.achieved;
+      document.getElementById('water-missed-count').textContent = wStats.missed;
+
+      const totalSportTracked = sStats.achieved + sStats.missed;
+      const sportRate = totalSportTracked > 0 ? Math.round((sStats.achieved / totalSportTracked) * 100) : 0;
+      document.getElementById('sport-success-rate').textContent = `${sportRate}%`;
+      document.getElementById('sport-achieved-count').textContent = sStats.achieved;
+      document.getElementById('sport-missed-count').textContent = sStats.missed;
+
+      const roadmapEl = document.getElementById('levels-roadmap-list');
+      roadmapEl.innerHTML = LEVELS_CATALOG.map(lvl => {
+        const unlocked = state.xp >= lvl.minXp;
+        const isCurrent = lvl.level === lvlInfo.current.level;
+        return `
+          <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-xl border-2 ${isCurrent ? 'bg-ochre/25 border-ink shadow-[2px_2px_0px_#141413]' : unlocked ? 'bg-paper border-ink' : 'bg-white/60 border-neutral-300 opacity-70'}">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-2xl shrink-0">${lvl.icon}</span>
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-ink truncate">
+                  Nv.${lvl.level} · ${lvl.name}
+                  ${isCurrent ? '<span class="ml-1 px-1.5 py-0.2 rounded bg-ink text-paper text-[10px]">ACTUAL</span>' : ''}
+                </p>
+                <p class="text-[11px] font-bold text-neutral-600 truncate">${lvl.desc}</p>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="block text-xs font-bold ${unlocked ? 'text-cobalt' : 'text-neutral-500'}">${lvl.minXp} XP</span>
+              <span class="block text-[10px] font-bold text-neutral-500">${lvl.timeRef}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const totalLiters = Math.floor(wStats.totalMlAllTime / 1000);
+      const totalCardioHours = Math.floor(sStats.totalCardioAllTime / 60);
+      const totalStrengthHours = Math.floor(sStats.totalStrengthAllTime / 60);
+      const totalSportHours = Math.floor(sStats.totalSportAllTime / 60);
+
+      const badges = [
+        { icon: '🌱', tier: '1 Dia', name: 'Primera gota', desc: `1 dia d'aigua complida (${wStats.achieved}/1)`, unlocked: wStats.achieved >= 1 },
+        { icon: '💧', tier: '7 Dies', name: 'Primera setmana pura', desc: `7 dies d'aigua complida (${wStats.achieved}/7)`, unlocked: wStats.achieved >= 7 },
+        { icon: '🌊', tier: '21 Dies', name: 'Hàbit forjat', desc: `21 dies d'aigua complida (${wStats.achieved}/21)`, unlocked: wStats.achieved >= 21 },
+        { icon: '🔥', tier: '45 Dies', name: 'Mes i mig vital', desc: `45 dies d'aigua complida (${wStats.achieved}/45)`, unlocked: wStats.achieved >= 45 },
+        { icon: '🏛️', tier: '90 Dies', name: 'Trimestre hidratat', desc: `90 dies d'aigua OK (${wStats.achieved}/90)`, unlocked: wStats.achieved >= 90 },
+        { icon: '💎', tier: '150 Dies', name: 'Mig any líquid', desc: `150 dies d'aigua OK (${wStats.achieved}/150)`, unlocked: wStats.achieved >= 150 },
+        { icon: '🔱', tier: '225 Dies', name: 'Recta final líquida', desc: `225 dies d'aigua OK (${wStats.achieved}/225)`, unlocked: wStats.achieved >= 225 },
+        { icon: '👑', tier: '300 Dies', name: 'Temporada hidratada', desc: `300 dies d'aigua OK (${wStats.achieved}/300)`, unlocked: wStats.achieved >= 300 },
+
+        { icon: '🥤', tier: '50 Litres', name: 'Font inicial', desc: `Acumula 50L beguts (${totalLiters}/50L)`, unlocked: totalLiters >= 50 },
+        { icon: '🏺', tier: '200 Litres', name: 'Reserva constant', desc: `Acumula 200L beguts (${totalLiters}/200L)`, unlocked: totalLiters >= 200 },
+        { icon: '⛲', tier: '400 Litres', name: 'Brollador de tinta', desc: `Acumula 400L beguts (${totalLiters}/400L)`, unlocked: totalLiters >= 400 },
+        { icon: '🌌', tier: '600 Litres', name: 'Oceà de temporada', desc: `Acumula 600L beguts (${totalLiters}/600L)`, unlocked: totalLiters >= 600 },
+
+        { icon: '👟', tier: '1 Setmana', name: 'Arrancada setmanal', desc: `1a setmana d'esport OK (${sStats.achieved}/1)`, unlocked: sStats.achieved >= 1 },
+        { icon: '⚡', tier: '4 Setmanes', name: 'Primer mes actiu', desc: `4 setm. d'esport OK (${sStats.achieved}/4)`, unlocked: sStats.achieved >= 4 },
+        { icon: '🏅', tier: '12 Setmanes', name: 'Trimestre en marxa', desc: `12 setm. d'esport OK (${sStats.achieved}/12)`, unlocked: sStats.achieved >= 12 },
+        { icon: '🏆', tier: '22 Setmanes', name: 'Cinc mesos de ritme', desc: `22 setm. d'esport OK (${sStats.achieved}/22)`, unlocked: sStats.achieved >= 22 },
+        { icon: '🦅', tier: '32 Setmanes', name: 'Recta final atlètica', desc: `32 setm. d'esport OK (${sStats.achieved}/32)`, unlocked: sStats.achieved >= 32 },
+        { icon: '🎖️', tier: '43 Setmanes', name: 'Temporada atlètica', desc: `43 setm. d'esport OK (${sStats.achieved}/43)`, unlocked: sStats.achieved >= 43 },
+
+        { icon: '🏃', tier: '40h Càrdio', name: 'Pulmó de fons', desc: `40h de càrdio (${totalCardioHours}/40h)`, unlocked: totalCardioHours >= 40 },
+        { icon: '🚀', tier: '85h Càrdio', name: 'Maratonià de temporada', desc: `85h de càrdio (${totalCardioHours}/85h)`, unlocked: totalCardioHours >= 85 },
+        { icon: '🏋️', tier: '20h Força', name: 'Acer forjat', desc: `20h de Força (${totalStrengthHours}/20h)`, unlocked: totalStrengthHours >= 20 },
+        { icon: '🦾', tier: '43h Força', name: 'Tità de ferro', desc: `43h de força (${totalStrengthHours}/43h)`, unlocked: totalStrengthHours >= 43 },
+        { icon: '⚖️', tier: 'Equilibri x20', name: 'Duo perfecte', desc: `Càrdio i força OK 20 setm. (${sStats.balancedWeeks}/20)`, unlocked: sStats.balancedWeeks >= 20 },
+        { icon: '🌟', tier: '130h Total', name: 'Club 130 hores', desc: `130h totals d'esport (${totalSportHours}/130h)`, unlocked: totalSportHours >= 130 }
+      ];
+
+      const unlockedCount = badges.filter(b => b.unlocked).length;
+      document.getElementById('badges-progress-pill').textContent = `${unlockedCount} / ${badges.length}`;
+
+      const badgesGrid = document.getElementById('badges-grid');
+      badgesGrid.innerHTML = badges.map(b => `
+        <div class="p-3 rounded-xl border-2 flex flex-col justify-between ${b.unlocked ? 'bg-paper border-ink shadow-[3px_3px_0px_#141413]' : 'bg-white/60 border-neutral-300 opacity-65'}">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="text-2xl">${b.unlocked ? b.icon : '🔒'}</span>
+              <span class="text-[9px] font-bold px-1.5 py-0.5 rounded ${b.unlocked ? 'bg-cobalt text-white' : 'bg-neutral-200 text-neutral-600'}">${b.tier}</span>
+            </div>
+            <h4 class="text-xs font-bold text-ink leading-tight">${b.name}</h4>
+            <p class="text-[10px] font-bold text-neutral-600 mt-1 leading-snug">${b.desc}</p>
+          </div>
+        </div>
+      `).join('');
+
+      renderSeasonSummaryCard(wStats, sStats, unlockedCount, badges.length);
+    }
+
+    // =========================================================================
+    // CONFIGURACIÓ, NAVEGACIÓ, TEMPORADES I CÒPIA JSON
+    // =========================================================================
+    function switchTab(tab) {
+      activeTab = tab;
+      ['today', 'rewards', 'settings'].forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tab) {
+          view.classList.remove('hidden');
+          btn.className = 'poster-btn py-2.5 px-2 rounded-xl bg-ink text-paper font-bold text-xs sm:text-sm text-center';
+        } else {
+          view.classList.add('hidden');
+          btn.className = 'poster-btn py-2.5 px-2 rounded-xl bg-white text-ink font-bold text-xs sm:text-sm text-center';
+        }
+      });
+      if (tab === 'settings' && !hasUnsavedSettingsDraft) {
+        syncSettingsFormFromState();
+      }
+      renderAll();
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+    }
+
+    function markSettingsDirty() {
+      hasUnsavedSettingsDraft = true;
+      document.getElementById('settings-unsaved-badge').classList.remove('hidden');
+    }
+
+    function updateSettingsSportPreview() {
+      const c = Math.max(0, parseInt(document.getElementById('setting-cardio-minutes').value, 10) || 0);
+      const s = Math.max(0, parseInt(document.getElementById('setting-strength-minutes').value, 10) || 0);
+      document.getElementById('setting-cardio-hours-hint').textContent = `= ${formatMinutes(c)}`;
+      document.getElementById('setting-strength-hours-hint').textContent = `= ${formatMinutes(s)}`;
+      document.getElementById('settings-total-sport-preview').textContent = `Total: ${formatMinutes(c + s)}`;
+    }
+
+    function syncSettingsFormFromState() {
+      const syncInput = document.getElementById('setting-cloud-sync-id');
+      if (syncInput) syncInput.value = getCloudSyncId();
+      document.getElementById('setting-water-goal').value = state.settings.waterGoalMl;
+      document.getElementById('setting-water-reminder').value = String(state.settings.waterReminderMinutes);
+      document.getElementById('setting-quiet-start').value = state.settings.quietStart;
+      document.getElementById('setting-quiet-end').value = state.settings.quietEnd;
+      document.getElementById('setting-cardio-minutes').value = state.settings.cardioWeeklyMinutes;
+      document.getElementById('setting-strength-minutes').value = state.settings.strengthWeeklyMinutes;
+      document.getElementById('setting-sport-inactivity').value = String(state.settings.sportInactivityDays);
+      document.getElementById('setting-sound-enabled').checked = Boolean(state.settings.soundEnabled);
+      updateSettingsSportPreview();
+      document.getElementById('settings-unsaved-badge').classList.add('hidden');
+    }
+
+    async function saveSettingsFromForm() {
+      const prevSyncId = getCloudSyncId();
+      const rawSyncId = document.getElementById('setting-cloud-sync-id')?.value || prevSyncId;
+      const newSyncId = setCloudSyncId(rawSyncId);
+
+      const waterGoal = Math.max(500, parseInt(document.getElementById('setting-water-goal').value, 10) || 2000);
+      const waterRem = parseInt(document.getElementById('setting-water-reminder').value, 10);
+      const quietStart = document.getElementById('setting-quiet-start').value || '22:30';
+      const quietEnd = document.getElementById('setting-quiet-end').value || '08:00';
+      const cardioMins = Math.max(0, parseInt(document.getElementById('setting-cardio-minutes').value, 10) || 0);
+      const strengthMins = Math.max(0, parseInt(document.getElementById('setting-strength-minutes').value, 10) || 0);
+      const sportInact = parseInt(document.getElementById('setting-sport-inactivity').value, 10);
+      const soundEnabled = document.getElementById('setting-sound-enabled').checked;
+
+      state.settings = {
+        waterGoalMl: waterGoal,
+        waterReminderMinutes: isNaN(waterRem) ? 60 : waterRem,
+        quietStart,
+        quietEnd,
+        cardioWeeklyMinutes: cardioMins,
+        strengthWeeklyMinutes: strengthMins,
+        sportInactivityDays: isNaN(sportInact) ? 2 : sportInact,
+        soundEnabled
+      };
+
+      const today = getTodayStr();
+      ensurePeriodsForDate(today);
+      state.waterDays[today].goal = waterGoal;
+      const curWeek = getWeekStartStr(today);
+      state.sportWeeks[curWeek].cardioGoal = cardioMins;
+      state.sportWeeks[curWeek].strengthGoal = strengthMins;
+
+      hasUnsavedSettingsDraft = false;
+      saveState();
+      renderAll();
+      playTone('water');
+
+      if (newSyncId !== prevSyncId && isCloudConfigured()) {
+        await pullStateFromCloud(false);
+      }
+
+      showInAppBanner('✅', 'CONFIGURACIÓ GUARDADA', 'Les teues metes, temps d\'avís i clau del núvol s\'han actualitzat.', null);
+    }
+
+    function renderSeasonSummaryCard(wStats, sStats, unlockedBadgesCount, totalBadgesCount) {
+      const seasonNum = state.seasonNumber || 1;
+      const lvlInfo = getLevelInfo(state.xp);
+
+      const badgeEl = document.getElementById('season-number-badge');
+      if (badgeEl) badgeEl.textContent = `TEMPORADA ${seasonNum}`;
+
+      const rewardsSeasonBadge = document.getElementById('rewards-season-badge');
+      if (rewardsSeasonBadge) rewardsSeasonBadge.textContent = `TEMPORADA ${seasonNum}`;
+
+      const daysEl = document.getElementById('season-stat-days');
+      const xpEl = document.getElementById('season-stat-xp');
+      const lvlEl = document.getElementById('season-stat-level');
+      if (daysEl) daysEl.textContent = `${wStats.achieved}d`;
+      if (xpEl) xpEl.textContent = `${state.xp}`;
+      if (lvlEl) lvlEl.textContent = `NV.${lvlInfo.current.level}`;
+
+      const archives = Array.isArray(state.archivedSeasons) ? state.archivedSeasons : [];
+      const archiveHtml = archives.length === 0
+        ? '<p class="text-xs font-bold text-neutral-600 bg-white rounded-xl p-3 border border-ink">Encara no hi ha temporades anteriors arxivades.</p>'
+        : archives.slice().reverse().map(a => `
+            <div class="bg-white rounded-xl p-3 border-2 border-ink text-xs space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <p class="font-bold text-ink">Temporada ${a.seasonNumber} · <span class="text-cobalt">Nv.${a.level} (${a.levelName})</span></p>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-paperDark border border-ink shrink-0">${a.xp} XP</span>
+              </div>
+              <p class="text-[11px] font-bold text-neutral-700">
+                💧 ${a.totalLiters}L (${a.waterDaysOk || 0} dies OK) · 🏃 ${a.totalSportHours}h (${a.sportWeeksOk || 0} setm. OK) · 🏆 ${a.badgesUnlocked}/${a.totalBadges} assoliments
+              </p>
+              <p class="text-[10px] font-bold text-neutral-500">Tancada el ${a.endedAt}</p>
+            </div>
+          `).join('');
+
+      const archiveBox = document.getElementById('archived-seasons-box');
+      const archiveList = document.getElementById('archived-seasons-list');
+      if (archiveBox && archiveList) {
+        if (archives.length === 0) {
+          archiveBox.classList.add('hidden');
+        } else {
+          archiveBox.classList.remove('hidden');
+          archiveList.innerHTML = archiveHtml;
+        }
+      }
+
+      const rewardsArchiveList = document.getElementById('rewards-archived-seasons-list');
+      if (rewardsArchiveList) {
+        rewardsArchiveList.innerHTML = archiveHtml;
+      }
+    }
+
+    function openSeasonResetModal() {
+      const wStats = computeWaterStats();
+      const sStats = computeSportStats();
+      const lvlInfo = getLevelInfo(state.xp);
+      const totalLiters = Math.floor(wStats.totalMlAllTime / 1000);
+      const totalSportHours = Math.floor(sStats.totalSportAllTime / 60);
+
+      const unlockedText = document.getElementById('badges-progress-pill')?.textContent || '0 / 24';
+      const previewEl = document.getElementById('season-reset-preview');
+      if (previewEl) {
+        previewEl.innerHTML = `
+          <p class="text-ink">📦 Resum a arxivar (Temporada ${state.seasonNumber || 1}):</p>
+          <p class="text-cobalt">• Nivell assolit: Nv.${lvlInfo.current.level} · ${lvlInfo.current.name} (${state.xp} XP)</p>
+          <p class="text-ink">• Hidratació: ${totalLiters} litres beguts (${wStats.achieved} dies complits)</p>
+          <p class="text-vermilion">• Esport: ${totalSportHours}h acumulades (${sStats.achieved} setmanes aconseguides)</p>
+          <p class="text-ink">• Assoliments desbloquejats: ${unlockedText}</p>
+        `;
+      }
+      document.getElementById('modal-season-reset').classList.remove('hidden');
+    }
+
+    function confirmSeasonReset() {
+      const wStats = computeWaterStats();
+      const sStats = computeSportStats();
+      const lvlInfo = getLevelInfo(state.xp);
+      const totalLiters = Math.floor(wStats.totalMlAllTime / 1000);
+      const totalSportHours = Math.floor(sStats.totalSportAllTime / 60);
+      const badgeParts = (document.getElementById('badges-progress-pill')?.textContent || '0 / 24').split('/');
+
+      const currentSeasonNum = state.seasonNumber || 1;
+      const archivedEntry = {
+        seasonNumber: currentSeasonNum,
+        endedAt: getTodayStr(),
+        xp: state.xp,
+        level: lvlInfo.current.level,
+        levelName: lvlInfo.current.name,
+        totalLiters,
+        waterDaysOk: wStats.achieved,
+        totalSportHours,
+        sportWeeksOk: sStats.achieved,
+        badgesUnlocked: parseInt(badgeParts[0], 10) || 0,
+        totalBadges: parseInt(badgeParts[1], 10) || 24
+      };
+
+      const preservedSettings = structuredClone(state.settings);
+      const preservedArchives = [...(Array.isArray(state.archivedSeasons) ? state.archivedSeasons : []), archivedEntry];
+
+      state = structuredClone(defaultState);
+      state.settings = preservedSettings;
+      state.seasonNumber = currentSeasonNum + 1;
+      state.archivedSeasons = preservedArchives;
+
+      hasUnsavedSettingsDraft = false;
+      selectedDateStr = getTodayStr();
+      ensurePeriodsForDate(selectedDateStr);
+      saveState();
+      closeModal('modal-season-reset');
+      renderAll();
+      switchTab('today');
+      showInAppBanner(
+        '🎊',
+        `¡BENVINGUT A LA TEMPORADA ${state.seasonNumber}!`,
+        `La Temporada ${currentSeasonNum} s'ha guardat en l'historial i el progrés actiu comença de zero.`,
+        null
+      );
+    }
+
+    // =========================================================================
+    // CÒPIA DE SEGURETAT JSON (EXPORTAR / IMPORTAR)
+    // =========================================================================
+    function exportJsonBackup() {
+      try {
+        const payload = JSON.stringify(state, null, 2);
+        const blob = new Blob([payload], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `vitalflow-corina-temporada-${state.seasonNumber || 1}-${getTodayStr()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        playTone('water');
+        showInAppBanner('⬇', 'CÒPIA EXPORTADA', 'S\'ha descarregat el fitxer JSON amb tot el teu progrés i historial.', null);
+      } catch (e) {
+        showInAppBanner('⚠️', 'ERROR EN EXPORTAR', 'No s\'ha pogut generar el fitxer JSON.', null);
+      }
+    }
+
+    function triggerJsonImport() {
+      const fileInput = document.getElementById('import-json-input');
+      if (fileInput) {
+        fileInput.value = '';
+        fileInput.click();
+      }
+    }
+
+    function handleJsonFileImport(event) {
+      const file = event.target?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(String(e.target?.result || ''));
+          if (!parsed || typeof parsed !== 'object') throw new Error('Format no vàlid');
+
+          state = normalizeStateObject(parsed);
+          hasUnsavedSettingsDraft = false;
+          selectedDateStr = getTodayStr();
+          ensurePeriodsForDate(selectedDateStr);
+          saveState();
+          renderAll();
+          playTone('goal');
+          showInAppBanner('⬆', 'CÒPIA IMPORTADA', 'S\'han restaurat les dades i s\'han pujat al núvol.', null);
+        } catch (err) {
+          showInAppBanner('⚠️', 'FITXER JSON NO VÀLID', 'Comprova que el fitxer siga una còpia exportada de VitalFlow.', null);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // INICIALITZACIÓ
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      selectedDateStr = getTodayStr();
+      ensurePeriodsForDate(selectedDateStr);
+      renderAll();
+      checkRemindersLoop();
+      pullStateFromCloud(false);
+
+      setInterval(checkRemindersLoop, 15000);
+      setInterval(() => pullStateFromCloud(false), 20000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) pullStateFromCloud(false);
+      });
+    });
+  </script>
+</body>
+</html>
